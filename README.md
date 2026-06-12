@@ -85,32 +85,41 @@ Descriptions should be uppercase, exactly as they appear in bank feeds. Aim for 
 
 **Self-employment categories:**
 
-| Category                | What it covers                                           |
-| ----------------------- | -------------------------------------------------------- |
-| `turnover`              | Income, sales, payouts from Stripe / PayPal / GoCardless |
-| `costOfGoods`           | Materials, stock, supplies                               |
-| `premisesRunningCosts`  | Rent, utilities, office costs                            |
-| `repairsAndMaintenance` | Repairs to business premises or equipment                |
-| `travelCosts`           | Rail, fuel, parking, flights                             |
-| `advertising`           | Ads, marketing, design tools                             |
-| `phoneAndInternet`      | Mobile, broadband, SaaS subscriptions                    |
-| `staffCosts`            | Wages, payroll, pension contributions                    |
-| `financialCosts`        | Bank charges, interest, payment processing fees          |
-| `professionalFees`      | Accountant, legal, accounting software                   |
-| `otherAllowable`        | Anything else HMRC allows as a deduction                 |
-| `notCategorised`        | Personal transactions or cannot determine                |
+| Category                     | What it covers                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `turnover`                   | Income, sales, client payments, payouts from Stripe / PayPal / GoCardless and other business receipts                                 |
+| `costOfGoods`                | Stock, raw materials, supplies, and items bought to sell on                                                                           |
+| `paymentsToSubcontractors`   | Payments made to subcontractors for work carried out for the business                                                                 |
+| `wagesAndStaffCosts`         | Salaries, wages, bonuses, pensions, employer NICs, agency staff, and staff training                                                   |
+| `carVanTravelExpenses`       | Fuel, parking, tolls, vehicle insurance, repairs, servicing, train or bus fares, flights, hotels, meals while travelling for business |
+| `premisesRunningCosts`       | Business rent, utilities, heating, lighting, internet, property insurance, security, business rates, and office running costs         |
+| `maintenanceCosts`           | Repairs and maintenance to business property, equipment, and tools (excluding capital improvements)                                   |
+| `adminCosts`                 | Stationery, postage, printing, office supplies, phone bills, broadband, and admin-related SaaS/software                               |
+| `businessEntertainmentCosts` | Client entertainment, hospitality, meals, and events (generally not tax deductible except limited staff entertainment)                |
+| `advertisingCosts`           | Advertising, marketing, website costs, design tools, mailshots, promotional materials, and campaigns                                  |
+| `interestOnBankOtherLoans`   | Interest on business loans, overdrafts, and borrowing used for business purposes                                                      |
+| `financeCharges`             | Bank charges, card processing fees, credit card charges, leasing costs, and hire-purchase interest                                    |
+| `irrecoverableDebts`         | Bad debts written off where customer payments cannot be recovered                                                                     |
+| `professionalFees`           | Accountant fees, legal fees, consultants, surveyors, and professional indemnity insurance                                             |
+| `depreciation`               | Depreciation of business assets (not directly allowable for tax; usually replaced by capital allowances)                              |
+| `otherExpenses`              | Other allowable business expenses such as protective clothing, uniforms, training courses, or miscellaneous deductible costs          |
+| `notCategorised`             | Personal transactions or transactions where a category cannot confidently be determined                                               |
 
 **UK property categories:**
 
-| Category                | What it covers                            |
-| ----------------------- | ----------------------------------------- |
-| `rentalIncome`          | Rent received from tenants                |
-| `mortgageInterest`      | Mortgage interest payments                |
-| `repairsAndMaintenance` | Repairs to rental property                |
-| `insurance`             | Buildings and landlord insurance          |
-| `managementFees`        | Letting agent fees                        |
-| `otherAllowable`        | Ground rent, council tax, legal fees      |
-| `notCategorised`        | Personal transactions or cannot determine |
+| Category                                  | What it covers                                                                                                             |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `rentalIncome`                            | Rent received from tenants and other property income                                                                       |
+| `premisesRunningCosts`                    | Ground rent, service charges, landlord insurance, utilities, council tax, and business rates paid by the landlord          |
+| `repairsAndMaintenance`                   | Repairs, decorating, boiler fixes, leak repairs, and general maintenance of the rental property                            |
+| `financialCosts`                          | Mortgage interest, loan interest, overdraft interest, and finance-related bank charges connected to the property business  |
+| `professionalFees`                        | Letting agent fees, accountancy, eviction legal fees, and other professional services related to the rental business       |
+| `costOfServices`                          | Cleaning, gardening, utility bills, water rates, and services paid by the landlord for tenants                             |
+| `travelCosts`                             | Travel for inspections, repairs, maintenance visits, and tenant meetings                                                   |
+| `residentialFinancialCost`                | Residential property finance costs subject to Section 24 restricted relief rules                                           |
+| `residentialFinancialCostsCarriedForward` | Residential finance costs carried forward because they could not be fully relieved in the current tax year                 |
+| `other`                                   | Advertising for tenants, office costs, phone costs, replacement domestic items relief, and other allowable rental expenses |
+| `notCategorised`                          | Personal transactions or transactions where a category cannot confidently be determined                                    |
 
 ### 2. Train the model
 
