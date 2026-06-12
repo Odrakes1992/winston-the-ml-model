@@ -1,0 +1,39 @@
+description,category
+RENT PAYMENT,rentalIncome
+RENTAL INCOME,rentalIncome
+TENANT PAYMENT,rentalIncome
+LETTING INCOME,rentalIncome
+OPENRENT,rentalIncome
+RIGHTMOVE RENTAL,rentalIncome
+MORTGAGE PAYMENT,mortgageInterest
+MORTGAGE INTEREST,mortgageInterest
+HALIFAX MORTGAGE,mortgageInterest
+NATWEST MORTGAGE,mortgageInterest
+NATIONWIDE MORTGAGE,mortgageInterest
+BARCLAYS MORTGAGE,mortgageInterest
+SANTANDER MORTGAGE,mortgageInterest
+PLUMBER,repairsAndMaintenance
+ELECTRICIAN,repairsAndMaintenance
+BOILER REPAIR,repairsAndMaintenance
+SCREWFIX DIRECT,repairsAndMaintenance
+TOOLSTATION,repairsAndMaintenance
+WICKES,repairsAndMaintenance
+B&Q,repairsAndMaintenance
+TRAVIS PERKINS,repairsAndMaintenance
+BUILDINGS INSURANCE,insurance
+LANDLORD INSURANCE,insurance
+AVIVA INSURANCE,insurance
+DIRECT LINE,insurance
+AXA INSURANCE,insurance
+LETTING AGENT,managementFees
+MANAGEMENT FEE,managementFees
+FOXTONS,managementFees
+PURPLEBRICKS,managementFees
+OPENRENT FEE,managementFees
+COUNCIL TAX,otherAllowable
+GROUND RENT,otherAllowable
+SERVICE CHARGE,otherAllowable
+ACCOUNTANT,otherAllowable
+LEGAL FEES,otherAllowable
+HMRC PAYMENT,notCategorised
+PERSONAL TRANSFER,notCategorised
