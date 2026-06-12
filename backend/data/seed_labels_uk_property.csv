@@ -1,39 +1,55 @@
 description,category
-RENT PAYMENT,rentalIncome
-RENTAL INCOME,rentalIncome
+RENT RECEIVED,rentalIncome
 TENANT PAYMENT,rentalIncome
+PROPERTY RENT,rentalIncome
 LETTING INCOME,rentalIncome
-OPENRENT,rentalIncome
-RIGHTMOVE RENTAL,rentalIncome
-MORTGAGE PAYMENT,mortgageInterest
-MORTGAGE INTEREST,mortgageInterest
-HALIFAX MORTGAGE,mortgageInterest
-NATWEST MORTGAGE,mortgageInterest
-NATIONWIDE MORTGAGE,mortgageInterest
-BARCLAYS MORTGAGE,mortgageInterest
-SANTANDER MORTGAGE,mortgageInterest
-PLUMBER,repairsAndMaintenance
-ELECTRICIAN,repairsAndMaintenance
-BOILER REPAIR,repairsAndMaintenance
-SCREWFIX DIRECT,repairsAndMaintenance
-TOOLSTATION,repairsAndMaintenance
-WICKES,repairsAndMaintenance
-B&Q,repairsAndMaintenance
-TRAVIS PERKINS,repairsAndMaintenance
-BUILDINGS INSURANCE,insurance
-LANDLORD INSURANCE,insurance
-AVIVA INSURANCE,insurance
-DIRECT LINE,insurance
-AXA INSURANCE,insurance
-LETTING AGENT,managementFees
-MANAGEMENT FEE,managementFees
-FOXTONS,managementFees
-PURPLEBRICKS,managementFees
-OPENRENT FEE,managementFees
-COUNCIL TAX,otherAllowable
-GROUND RENT,otherAllowable
-SERVICE CHARGE,otherAllowable
-ACCOUNTANT,otherAllowable
-LEGAL FEES,otherAllowable
-HMRC PAYMENT,notCategorised
+MONTHLY RENT,rentalIncome
+RENTAL PAYMENT,rentalIncome
+GROUND RENT,premisesRunningCosts
+SERVICE CHARGE,premisesRunningCosts
+LANDLORD INSURANCE,premisesRunningCosts
+COUNCIL TAX,premisesRunningCosts
+WATER RATES,premisesRunningCosts
+ELECTRICITY BILL,premisesRunningCosts
+GAS BILL,premisesRunningCosts
+BRITISH GAS,premisesRunningCosts
+EDF ENERGY,premisesRunningCosts
+PROPERTY SERVICE CHARGE,premisesRunningCosts
+REPAIR WORK,repairsAndMaintenance
+LEAK REPAIR,repairsAndMaintenance
+BOILER SERVICE,repairsAndMaintenance
+DECORATING,repairsAndMaintenance
+WINDOW REPAIR,repairsAndMaintenance
+PLUMBING REPAIR,repairsAndMaintenance
+GENERAL MAINTENANCE,repairsAndMaintenance
+MORTGAGE INTEREST,financialCosts
+PROPERTY LOAN INTEREST,financialCosts
+BANK INTEREST,financialCosts
+OVERDRAFT INTEREST,financialCosts
+LETTING AGENT FEES,professionalFees
+PROPERTY ACCOUNTANT,professionalFees
+LEGAL FEES,professionalFees
+EVICTION FEES,professionalFees
+SOLICITOR,professionalFees
+GARDENING SERVICE,costOfServices
+CLEANING SERVICE,costOfServices
+WINDOW CLEANER,costOfServices
+PROPERTY MANAGEMENT CLEANING,costOfServices
+PROPERTY INSPECTION TRAVEL,travelCosts
+TENANT VISIT,travelCosts
+PROPERTY VISIT,travelCosts
+MAINTENANCE VISIT,travelCosts
+SECTION 24 INTEREST,residentialFinancialCost
+RESIDENTIAL FINANCE COST,residentialFinancialCost
+CARRIED FORWARD INTEREST,residentialFinancialCostsCarriedForward
+UNUSED FINANCE COSTS,residentialFinancialCostsCarriedForward
+TENANT FINDER FEES,other
+REPLACEMENT FURNITURE,other
+LANDLORD ADVERTISING,other
+RIGHTMOVE LISTING,other
+ZOOPLA LISTING,other
+HMRC SELF ASSESS,notCategorised
 PERSONAL TRANSFER,notCategorised
+SAVINGS TRANSFER,notCategorised
+CASH WITHDRAWAL,notCategorised
+UNKNOWN TRANSACTION,notCategorised

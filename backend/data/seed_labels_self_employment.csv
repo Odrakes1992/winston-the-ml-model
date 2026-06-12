@@ -1,0 +1,130 @@
+description,category
+STRIPE PAYOUT,turnover
+STRIPE TRANSFER,turnover
+STRIPE CONNECT PAYOUT,turnover
+PAYPAL TRANSFER,turnover
+PAYPAL PAYOUT,turnover
+INVOICE PAYMENT,turnover
+CLIENT PAYMENT,turnover
+CUSTOMER PAYMENT,turnover
+BANK GIRO CREDIT,turnover
+FASTER PAYMENT RECEIVED,turnover
+BACS CREDIT,turnover
+SHOPIFY PAYOUT,turnover
+AMAZON SELLER PAYOUT,turnover
+EBAY PAYOUT,turnover
+ETSY PAYMENT,turnover
+CONSULTING INCOME,turnover
+SALES RECEIPT,turnover
+ONLINE SALES,turnover
+MEMBERSHIP INCOME,turnover
+SUBSCRIPTION INCOME,turnover
+SCREWFIX DIRECT,costOfGoods
+TOOLSTATION,costOfGoods
+B&Q,costOfGoods
+TRAVIS PERKINS,costOfGoods
+WICKES,costOfGoods
+JEWSON,costOfGoods
+SELCO,costOfGoods
+RAW MATERIALS,costOfGoods
+STOCK PURCHASE,costOfGoods
+WHOLESALE GOODS,costOfGoods
+BOOKER WHOLESALE,costOfGoods
+SUBCONTRACTOR PAYMENT,paymentsToSubcontractors
+SUBCONTRACT LABOUR,paymentsToSubcontractors
+FREELANCE CONTRACTOR,paymentsToSubcontractors
+CIS PAYMENT,paymentsToSubcontractors
+CONTRACT LABOUR,paymentsToSubcontractors
+WAGES PAYMENT,wagesAndStaffCosts
+SALARY PAYMENT,wagesAndStaffCosts
+PAYROLL,wagesAndStaffCosts
+HMRC PAYE,wagesAndStaffCosts
+PENSION PAYMENT,wagesAndStaffCosts
+EMPLOYER NIC,wagesAndStaffCosts
+STAFF TRAINING,wagesAndStaffCosts
+TRAINLINE,carVanTravelExpenses
+NATIONAL RAIL,carVanTravelExpenses
+TFL TRAVEL,carVanTravelExpenses
+UBER,carVanTravelExpenses
+SHELL PETROL,carVanTravelExpenses
+BP FUEL,carVanTravelExpenses
+ESSO,carVanTravelExpenses
+PARKING,carVanTravelExpenses
+EASYJET,carVanTravelExpenses
+RYANAIR,carVanTravelExpenses
+HOTEL STAY,carVanTravelExpenses
+CAR HIRE,carVanTravelExpenses
+OFFICE RENT,premisesRunningCosts
+COMMERCIAL RENT,premisesRunningCosts
+BUSINESS RATES,premisesRunningCosts
+WATER RATES,premisesRunningCosts
+ELECTRICITY BILL,premisesRunningCosts
+GAS BILL,premisesRunningCosts
+BRITISH GAS,premisesRunningCosts
+EDF ENERGY,premisesRunningCosts
+SCOTTISH POWER,premisesRunningCosts
+BUILDING INSURANCE,premisesRunningCosts
+PLUMBING REPAIR,maintenanceCosts
+ELECTRICAL REPAIR,maintenanceCosts
+BOILER REPAIR,maintenanceCosts
+EQUIPMENT REPAIR,maintenanceCosts
+GENERAL MAINTENANCE,maintenanceCosts
+POST OFFICE,adminCosts
+ROYAL MAIL,adminCosts
+STATIONERY PURCHASE,adminCosts
+PRINTING COSTS,adminCosts
+DROPBOX SUBSCRIPTION,adminCosts
+ADOBE SUBSCRIPTION,adminCosts
+SLACK SUBSCRIPTION,adminCosts
+ZOOM SUBSCRIPTION,adminCosts
+NOTION SUBSCRIPTION,adminCosts
+GOOGLE WORKSPACE,adminCosts
+MICROSOFT 365,adminCosts
+EE MONTHLY,adminCosts
+VODAFONE BILL,adminCosts
+BT BROADBAND,adminCosts
+CLIENT DINNER,businessEntertainmentCosts
+BUSINESS LUNCH,businessEntertainmentCosts
+CORPORATE ENTERTAINMENT,businessEntertainmentCosts
+GOOGLE ADS,advertisingCosts
+FACEBOOK ADS,advertisingCosts
+META ADVERTISING,advertisingCosts
+MAILCHIMP,advertisingCosts
+CANVA,advertisingCosts
+VISTAPRINT,advertisingCosts
+LINKEDIN ADS,advertisingCosts
+SEO SERVICES,advertisingCosts
+BANK LOAN INTEREST,interestOnBankOtherLoans
+BUSINESS LOAN INTEREST,interestOnBankOtherLoans
+OVERDRAFT INTEREST,interestOnBankOtherLoans
+BANK CHARGES,financeCharges
+OVERDRAFT FEE,financeCharges
+STRIPE FEES,financeCharges
+PAYPAL FEES,financeCharges
+CARD PROCESSING FEES,financeCharges
+BAD DEBT WRITE OFF,irrecoverableDebts
+UNPAID INVOICE,irrecoverableDebts
+ACCOUNTANT,professionalFees
+XERO,professionalFees
+QUICKBOOKS,professionalFees
+FREEAGENT,professionalFees
+SOLICITOR,professionalFees
+LEGAL FEES,professionalFees
+BOOKKEEPER,professionalFees
+CONSULTANCY FEES,professionalFees
+DEPRECIATION,depreciation
+ASSET DEPRECIATION,depreciation
+INSURANCE PREMIUM,otherExpenses
+PUBLIC LIABILITY,otherExpenses
+PROTECTIVE CLOTHING,otherExpenses
+UNIFORM PURCHASE,otherExpenses
+TRAINING COURSE,otherExpenses
+TRADE ASSOCIATION FEES,otherExpenses
+HMRC SELF ASSESS,notCategorised
+PERSONAL TRANSFER,notCategorised
+SAVINGS TRANSFER,notCategorised
+CASH WITHDRAWAL,notCategorised
+ATM WITHDRAWAL,notCategorised
+DIRECTOR LOAN,notCategorised
+OWNER DRAWING,notCategorised
+UNKNOWN TRANSACTION,notCategorised

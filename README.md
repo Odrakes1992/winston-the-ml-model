@@ -57,11 +57,11 @@ otis-ml/
 ## Setup
 
 ```bash
-git clone https://github.com/your-org/otis-ml
+git clone https://github.com/your-org/winston-the-ml-model
 cd otis-ml
 
 python -m venv venv
-source venv/bin/activate       # Windows: venv\Scripts\activate
+source venv/bin/activate
 
 pip install -r requirements.txt
 ```
