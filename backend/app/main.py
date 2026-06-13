@@ -1,10 +1,15 @@
+import csv
 import logging
 from contextlib import asynccontextmanager
+from datetime import datetime
+from typing import Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 from app.classifier import get_classifier, reload_classifier
+from app.helpers import PENDING_REVIEW_PATH, append_to_corrections, mark_as_reviewed
 from app.schemas import (
     BatchPredictRequest,
     BatchPredictResponse,
@@ -18,6 +23,22 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 BUSINESS_TYPES = ["self_employment", "uk_property"]
+
+
+class CategoriseRequest(BaseModel):
+    transaction_id: str
+    description: str
+    category: str
+    amount: Optional[float] = None
+    business_type: str  # self_employment or uk_property
+
+
+class CategoriseResponse(BaseModel):
+    status: str
+    transaction_id: str
+    category: str
+    saved_to_corrections: bool
+    reviewed_marked: bool
 
 
 @asynccontextmanager
@@ -111,3 +132,129 @@ def reload_models():
         "reloaded": reloaded,
         "errors": errors,
     }
+
+
+@app.get("/transactions/pending")
+async def get_pending_transactions(business_type: str, limit: int = 50):
+    """Fetch uncategorised transactions from pending_review.csv."""
+    if business_type not in ["self_employment", "uk_property"]:
+        raise HTTPException(status_code=400, detail="Invalid business_type")
+
+    if not PENDING_REVIEW_PATH.exists():
+        logger.warning(f"Pending review file not found: {PENDING_REVIEW_PATH}")
+        return []  # No pending transactions
+
+    logger.info(
+        f"Fetching pending transactions for business_type: {business_type}, limit: {limit}"
+    )
+    transactions = []
+
+    logger.info(f"Pending review file path: {PENDING_REVIEW_PATH}")
+
+    with open(PENDING_REVIEW_PATH, "r", newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            # Skip if reviewed or wrong business type
+            if row.get("reviewed") == "true":
+                continue
+            if row.get("business_type") != business_type:
+                continue
+
+            transactions.append(
+                {
+                    "id": row.get("id"),
+                    "description": row.get("description"),
+                    "amount": float(row.get("amount", 0))
+                    if row.get("amount")
+                    else None,
+                    "business_type": row.get("business_type"),
+                }
+            )
+
+            if len(transactions) >= limit:
+                break
+
+        logger.info(
+            f"Fetched {len(transactions)} pending transactions for {business_type}"
+        )
+
+    return transactions
+
+
+@app.post("/transactions/pending/batch")
+async def add_pending_transactions(transactions: list[dict]):
+    """Add multiple transactions to pending_review.csv for manual categorisation."""
+    file_exists = PENDING_REVIEW_PATH.exists()
+
+    with open(PENDING_REVIEW_PATH, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+
+        if not file_exists:
+            writer.writerow(
+                [
+                    "id",
+                    "description",
+                    "amount",
+                    "business_type",
+                    "reviewed",
+                    "created_at",
+                ]
+            )
+
+        for tx in transactions:
+            writer.writerow(
+                [
+                    tx.get("id"),
+                    tx.get("description"),
+                    tx.get("amount", ""),
+                    tx.get("business_type"),
+                    "false",
+                    datetime.now().isoformat(),
+                ]
+            )
+
+    return {"status": "success", "added": len(transactions)}
+
+
+@app.post(
+    "/transactions/{transaction_id}/categorise", response_model=CategoriseResponse
+)
+async def categorise_transaction(transaction_id: str, request: CategoriseRequest):
+    """
+    Save user categorisation and mark transaction as reviewed.
+    Appends to user_corrections.csv for future retraining.
+    """
+    # Validate business_type
+    if request.business_type not in ["self_employment", "uk_property"]:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid business_type. Must be 'self_employment' or 'uk_property'",
+        )
+
+    # Save to corrections file
+    corrections_saved = append_to_corrections(
+        transaction_id=transaction_id,
+        description=request.description,
+        category=request.category,
+        amount=request.amount,
+        business_type=request.business_type,
+    )
+
+    if not corrections_saved:
+        raise HTTPException(
+            status_code=500, detail="Failed to save categorisation to corrections file"
+        )
+
+    # Mark as reviewed in pending_review.csv
+    reviewed_marked = mark_as_reviewed(transaction_id, request.category)
+
+    # Note: reviewed_marked can be False if transaction not found in pending_review
+    # This is not an error - the transaction might have come from elsewhere
+
+    return CategoriseResponse(
+        status="success",
+        transaction_id=transaction_id,
+        category=request.category,
+        saved_to_corrections=True,
+        reviewed_marked=reviewed_marked,
+    )

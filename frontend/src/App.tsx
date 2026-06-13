@@ -84,7 +84,7 @@ const formatAmount = (amount: number | null | undefined): string => {
   return new Intl.NumberFormat("en-GB", {
     style: "currency",
     currency: "GBP",
-  }).format(num);
+  }).format(Math.abs(num));
 };
 
 // ============ Main App Component ============
@@ -144,7 +144,8 @@ function App() {
           if (
             suggestion &&
             suggestion.category &&
-            suggestion.confidence > 0.6
+            suggestion.confidence > 0.6 &&
+            suggestion.category !== "notCategorised"
           ) {
             setMlSuggestion({
               category: suggestion.category,
@@ -163,7 +164,12 @@ function App() {
   );
 
   const sendCategorisation = useCallback(
-    async (txId: string, categoryKey: string): Promise<boolean> => {
+    async (
+      txId: string,
+      description: string,
+      amount: number | null | undefined,
+      categoryKey: string
+    ): Promise<boolean> => {
       if (!apiUrl || !txId) return true;
       setSyncingId(txId);
       setError(null);
@@ -173,10 +179,21 @@ function App() {
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ category: categoryKey }),
+            body: JSON.stringify({
+              transaction_id: txId,
+              description: description,
+              category: categoryKey,
+              amount: amount,
+              business_type: businessType,
+            }),
           }
         );
-        if (!response.ok) throw new Error(`Failed to save: ${response.status}`);
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(
+            errorData.detail || `Failed to save: ${response.status}`
+          );
+        }
         return true;
       } catch (err) {
         setError(
@@ -189,7 +206,7 @@ function App() {
         setSyncingId(null);
       }
     },
-    [apiUrl]
+    [apiUrl, businessType]
   );
 
   const fetchTransactions = useCallback(
@@ -205,7 +222,7 @@ function App() {
       abortControllerRef.current = new AbortController();
 
       try {
-        const url = `${baseUrl}/transactions?business_type=${type}&limit=50`;
+        const url = `${baseUrl}/transactions/pending?business_type=${type}&limit=50`;
         const response = await fetch(url, {
           signal: abortControllerRef.current.signal,
         });
@@ -261,7 +278,12 @@ function App() {
       setLocalCategories((prev) => ({ ...prev, [txId]: categoryKey }));
       setMlSuggestion(null);
 
-      const success = await sendCategorisation(txId, categoryKey);
+      const success = await sendCategorisation(
+        txId,
+        currentTransaction.description,
+        currentTransaction.amount,
+        categoryKey
+      );
 
       if (!success) {
         // Revert on error
@@ -306,7 +328,7 @@ function App() {
       localCategories,
       sendCategorisation,
       currentIndex,
-      transactions.length,
+      transactions,
       fetchingMore,
       loading,
       apiUrl,

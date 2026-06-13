@@ -1,0 +1,76 @@
+id,description,amount,business_type,reviewed,reviewed_at,assigned_category
+TXN00001,EE Mobile - Business Plan,-48.00,self_employment,true,2026-06-13T02:07:23.657426,adminCosts
+TXN00002,Hiscox Insurance - Professional Indemnity,-22.50,self_employment,true,2026-06-13T02:07:52.753459,professionalFees
+TXN00003,British Gas Business - Office Power,-92.40,self_employment,true,2026-06-13T02:08:23.835963,premisesRunningCosts
+TXN00004,Shell UK - Fuel,-52.30,self_employment,true,2026-06-13T02:08:26.747145,carVanTravelExpenses
+TXN00005,British Gas Business - Office Power,-78.20,self_employment,true,2026-06-13T02:08:28.533872,premisesRunningCosts
+TXN00006,Google Workspace - G Suite,-9.20,self_employment,true,2026-06-13T02:08:33.853318,adminCosts
+TXN00007,GitHub Pro Subscription,-4.00,self_employment,true,2026-06-13T02:08:38.901864,adminCosts
+TXN00008,Tesco Stores - Office Supplies,-5.20,self_employment,true,2026-06-13T02:08:41.236433,adminCosts
+TXN00009,Starbucks Coffee - Working Lunch,-3.95,self_employment,true,2026-06-13T02:08:47.435189,otherExpenses
+TXN00010,Apple Store Online - MacBook Accessory,-79.00,self_employment,true,2026-06-13T02:08:49.413764,adminCosts
+TXN00011,Post Office - Parcel Shipping,-6.85,self_employment,true,2026-06-13T02:08:51.498362,adminCosts
+TXN00012,Xero UK Ltd - Accounting Software,-32.00,self_employment,true,2026-06-13T02:08:55.083043,adminCosts
+TXN00013,Costa Coffee,-7.10,self_employment,true,2026-06-13T02:09:02.826556,adminCosts
+TXN00014,Trainline - Rail Travel Ticket,-112.50,self_employment,true,2026-06-13T02:09:06.957183,carVanTravelExpenses
+TXN00015,BT Business Broadband,-45.50,self_employment,true,2026-06-13T02:09:09.768465,adminCosts
+TXN00016,Etsy Shop Payout,45.50,self_employment,true,2026-06-13T02:09:12.718628,adminCosts
+TXN00017,British Gas Business - Office Power,-92.40,self_employment,true,2026-06-13T02:09:15.149581,premisesRunningCosts
+TXN00018,Client Invoice - Acme Corp Ltd,1200.00,self_employment,true,2026-06-13T02:09:18.150182,turnover
+TXN00019,WeWork London - Monthly Membership,-220.00,self_employment,true,2026-06-13T02:09:22.767018,premisesRunningCosts
+TXN00020,AWS EMEA - Cloud Hosting,-14.50,self_employment,true,2026-06-13T02:09:30.518378,adminCosts
+TXN00021,Trainline - Rail Travel Ticket,-32.00,self_employment,true,2026-06-13T02:09:33.102372,carVanTravelExpenses
+TXN00022,Apple Store Online - MacBook Accessory,-129.00,self_employment,true,2026-06-13T02:09:35.064508,adminCosts
+TXN00023,Tesco Stores - Office Supplies,-22.50,self_employment,true,2026-06-13T02:09:37.663952,adminCosts
+TXN00024,DigitalOcean Cloud Services,-12.00,self_employment,true,2026-06-13T02:10:23.766194,adminCosts
+TXN00025,Pret A Manger - Client Coffee,-6.20,self_employment,true,2026-06-13T02:10:30.550527,otherExpenses
+TXN00026,WeWork London - Monthly Membership,-180.00,self_employment,true,2026-06-13T02:10:33.297465,premisesRunningCosts
+TXN00027,Umbrella Contract Pay,1000.00,self_employment,true,2026-06-13T02:10:36.135536,turnover
+TXN00028,Ryman Stationery,-8.50,self_employment,true,2026-06-13T02:10:38.331668,adminCosts
+TXN00029,Hiscox Insurance - Professional Indemnity,-22.50,self_employment,true,2026-06-13T02:10:42.784492,professionalFees
+TXN00030,EE Mobile - Business Plan,-48.00,self_employment,true,2026-06-13T02:10:46.651312,adminCosts
+TXN00031,Ryman Stationery,-8.50,self_employment,true,2026-06-13T02:10:48.129145,adminCosts
+TXN00032,Direct Deposit - Wayne Enterprises,1400.00,self_employment,true,2026-06-13T02:10:50.415928,turnover
+TXN00033,Google Workspace - G Suite,-4.60,self_employment,true,2026-06-13T02:10:52.684919,adminCosts
+TXN00034,Sainsburys Supermarkets - Subsistence,-6.80,self_employment,true,2026-06-13T02:11:11.783018,otherExpenses
+TXN00035,Consulting Fees - Initech Europe,1600.00,self_employment,true,2026-06-13T02:11:20.482501,turnover
+TXN00036,GitHub Pro Subscription,-4.00,self_employment,true,2026-06-13T02:11:22.569425,adminCosts
+TXN00037,Uber BV - Business Trip,-24.50,self_employment,true,2026-06-13T02:11:24.481361,carVanTravelExpenses
+TXN00038,Xero UK Ltd - Accounting Software,-32.00,self_employment,true,2026-06-13T02:11:31.315591,adminCosts
+TXN00039,Starbucks Coffee - Working Lunch,-3.95,self_employment,true,2026-06-13T02:11:34.748428,otherExpenses
+TXN00040,Direct Deposit - Wayne Enterprises,950.00,self_employment,true,2026-06-13T02:11:36.533410,turnover
+TXN00041,Etsy Shop Payout,210.50,self_employment,true,2026-06-13T02:11:38.149762,turnover
+TXN00042,Adobe Creative Cloud - Monthly Sub,-52.28,self_employment,true,2026-06-13T02:11:40.315844,adminCosts
+TXN00043,Trainline - Rail Travel Ticket,-112.50,self_employment,true,2026-06-13T02:11:42.081843,carVanTravelExpenses
+TXN00044,Starbucks Coffee - Working Lunch,-5.40,self_employment,true,2026-06-13T02:11:44.270059,otherExpenses
+TXN00045,Direct Deposit - Wayne Enterprises,1400.00,self_employment,true,2026-06-13T02:11:45.681499,turnover
+TXN00046,Tesco Stores - Office Supplies,-14.30,self_employment,true,2026-06-13T02:11:47.601816,adminCosts
+TXN00047,Microsoft 365 Business,-9.40,self_employment,true,2026-06-13T02:11:49.802683,adminCosts
+TXN00048,British Gas Business - Office Power,-65.30,self_employment,true,2026-06-13T02:11:54.285890,premisesRunningCosts
+TXN00049,AWS EMEA - Cloud Hosting,-42.10,self_employment,true,2026-06-13T02:11:56.282263,adminCosts
+TXN00050,Client Invoice - Acme Corp Ltd,1500.00,self_employment,true,2026-06-13T02:11:58.380651,turnover
+TXN00051,EE Mobile - Business Plan,-48.00,self_employment,FALSE,,
+TXN00052,Tesco Stores - Office Supplies,-22.50,self_employment,FALSE,,
+TXN00053,British Gas Business - Office Power,-65.30,self_employment,FALSE,,
+TXN00054,Starbucks Coffee - Working Lunch,-5.40,self_employment,FALSE,,
+TXN00055,Uber BV - Business Trip,-14.20,self_employment,FALSE,,
+TXN00056,British Gas Business - Office Power,-78.20,self_employment,FALSE,,
+TXN00057,Adobe Creative Cloud - Monthly Sub,-49.99,self_employment,FALSE,,
+TXN00058,Umbrella Contract Pay,1000.00,self_employment,FALSE,,
+TXN00059,Ryman Stationery,-8.50,self_employment,FALSE,,
+TXN00060,British Gas Business - Office Power,-65.30,self_employment,FALSE,,
+TXN00061,Hiscox Insurance - Professional Indemnity,-22.50,self_employment,FALSE,,
+TXN00062,Stripe Transfer,412.00,self_employment,FALSE,,
+TXN00063,AWS EMEA - Cloud Hosting,-8.90,self_employment,FALSE,,
+TXN00064,Microsoft 365 Business,-9.40,self_employment,FALSE,,
+TXN00065,Trainline - Rail Travel Ticket,-32.00,self_employment,FALSE,,
+TXN00066,Ryman Stationery,-14.25,self_employment,FALSE,,
+TXN00067,Google Workspace - G Suite,-4.60,self_employment,FALSE,,
+TXN00068,Currys PC World - Computer Peripheral,-29.99,self_employment,FALSE,,
+TXN00069,TfL Travel Charge - Underground,-7.20,self_employment,FALSE,,
+TXN00070,Slack Technologies - Monthly Plan,-6.30,self_employment,FALSE,,
+TXN00071,DigitalOcean Cloud Services,-5.00,self_employment,FALSE,,
+TXN00072,EE Mobile - Business Plan,-42.50,self_employment,FALSE,,
+TXN00073,Project Milestone - Globex UK,1800.00,self_employment,FALSE,,
+TXN00074,BT Business Broadband,-39.99,self_employment,FALSE,,
+TXN00075,WeWork London - Monthly Membership,-220.00,self_employment,FALSE,,

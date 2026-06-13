@@ -5,7 +5,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-from app.schemas import PredictionResult, TransactionInput, Alternative
+from app.schemas import Alternative, PredictionResult, TransactionInput
 
 logger = logging.getLogger(__name__)
 
