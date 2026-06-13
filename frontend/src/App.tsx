@@ -81,10 +81,11 @@ const formatAmount = (amount: number | null | undefined): string => {
   if (amount === undefined || amount === null) return "";
   const num = typeof amount === "number" ? amount : parseFloat(String(amount));
   if (isNaN(num)) return "";
+  const absAmount = Math.abs(num);
   return new Intl.NumberFormat("en-GB", {
     style: "currency",
     currency: "GBP",
-  }).format(Math.abs(num));
+  }).format(absAmount);
 };
 
 // ============ Main App Component ============
@@ -614,8 +615,27 @@ function App() {
                 </div>
                 {currentTransaction.amount !== undefined &&
                   currentTransaction.amount !== null && (
-                    <div className="text-3xl font-bold text-gray-700 dark:text-gray-300">
-                      {formatAmount(currentTransaction.amount)}
+                    <div className="flex items-center gap-3 mb-2">
+                      <div
+                        className={`text-3xl font-bold ${
+                          (currentTransaction.amount || 0) < 0
+                            ? "text-red-600 dark:text-red-400"
+                            : "text-green-600 dark:text-green-400"
+                        }`}
+                      >
+                        {formatAmount(currentTransaction.amount)}
+                      </div>
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                          (currentTransaction.amount || 0) < 0
+                            ? "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
+                            : "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                        }`}
+                      >
+                        {(currentTransaction.amount || 0) < 0
+                          ? "Expense"
+                          : "Income"}
+                      </span>
                     </div>
                   )}
                 {mlSuggestion && !currentLabel && (

@@ -49,7 +49,7 @@ TXN00047,Microsoft 365 Business,-9.40,self_employment,true,2026-06-13T02:11:49.8
 TXN00048,British Gas Business - Office Power,-65.30,self_employment,true,2026-06-13T02:11:54.285890,premisesRunningCosts
 TXN00049,AWS EMEA - Cloud Hosting,-42.10,self_employment,true,2026-06-13T02:11:56.282263,adminCosts
 TXN00050,Client Invoice - Acme Corp Ltd,1500.00,self_employment,true,2026-06-13T02:11:58.380651,turnover
-TXN00051,EE Mobile - Business Plan,-48.00,self_employment,FALSE,,
+TXN00051,EE Mobile - Business Plan,-48.00,self_employment,true,2026-06-13T02:17:59.865811,adminCosts
 TXN00052,Tesco Stores - Office Supplies,-22.50,self_employment,FALSE,,
 TXN00053,British Gas Business - Office Power,-65.30,self_employment,FALSE,,
 TXN00054,Starbucks Coffee - Working Lunch,-5.40,self_employment,FALSE,,
