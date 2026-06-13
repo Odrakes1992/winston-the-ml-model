@@ -17,6 +17,7 @@ import { BUSINESS_TYPE_LABELS } from "@/lib/categories";
 import { Button } from "@/components/ui/button";
 import { CategoriserHeader } from "@/components/categoriser-header";
 import { CategoryGrid } from "@/components/category-grid";
+import { Hero } from "./components/hero";
 import { Progress } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
 import { TransactionCard } from "@/components/transaction-card";
@@ -46,6 +47,10 @@ export default function App() {
     goBack,
   } = useCategoriser();
 
+  // Check if we should show the hero (not connected or no transactions yet)
+  const showHero =
+    !apiUrl || (!loading && transactions.length === 0 && !isComplete);
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <CategoriserHeader
@@ -63,6 +68,8 @@ export default function App() {
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
+
+        <Hero />
 
         {loading && transactions.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 py-24 text-muted-foreground">

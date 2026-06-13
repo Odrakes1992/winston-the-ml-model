@@ -132,9 +132,9 @@ PROP0055,Rent Payment - 12 Church Road,1350.00,uk_property,true,2026-06-13T12:31
 PROP0056,Foxtons Letting - Management Fee,-150.00,uk_property,true,2026-06-13T12:33:49.799846,costOfServices
 PROP0057,Rent Payment - 12 Church Road,1650.00,uk_property,False,,
 PROP0058,Property Management Ltd - Quarterly Service Charge,-380.00,uk_property,False,,
-PROP0059,Currys Business - Replacement Washing Machine,-349.00,uk_property,False,,
-PROP0060,Foxtons Letting - Management Fee,-110.00,uk_property,False,,
-PROP0061,Residential Landlords Association - Annual Sub,-85.00,uk_property,False,,
+PROP0059,Currys Business - Replacement Washing Machine,-349.00,uk_property,true,2026-06-13T13:03:03.420620,repairsAndMaintenance
+PROP0060,Foxtons Letting - Management Fee,-110.00,uk_property,true,2026-06-13T13:03:06.150414,costOfServices
+PROP0061,Residential Landlords Association - Annual Sub,-85.00,uk_property,true,2026-06-13T13:03:10.099503,professionalFees
 PROP0062,Direct Line - Landlord Insurance,-34.20,uk_property,False,,
 PROP0063,B&Q Store - Maintenance Materials,-22.50,uk_property,False,,
 PROP0064,Room Rental - HMO Property House,600.00,uk_property,False,,
