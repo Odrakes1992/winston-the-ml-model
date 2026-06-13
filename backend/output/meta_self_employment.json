@@ -1,0 +1,26 @@
+{
+  "version": "v20260613",
+  "business_type": "self_employment",
+  "trained_at": "2026-06-13T08:33:10.046286+00:00",
+  "threshold": 0.6,
+  "categories": [
+    "adminCosts",
+    "advertisingCosts",
+    "businessEntertainmentCosts",
+    "carVanTravelExpenses",
+    "costOfGoods",
+    "depreciation",
+    "financeCharges",
+    "interestOnBankOtherLoans",
+    "irrecoverableDebts",
+    "maintenanceCosts",
+    "notCategorised",
+    "otherExpenses",
+    "paymentsToSubcontractors",
+    "premisesRunningCosts",
+    "professionalFees",
+    "turnover",
+    "wagesAndStaffCosts"
+  ],
+  "training_examples": 129
+}
