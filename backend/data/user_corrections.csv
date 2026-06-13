@@ -49,3 +49,79 @@ TXN00048,British Gas Business - Office Power,premisesRunningCosts,-65.3,self_emp
 TXN00049,AWS EMEA - Cloud Hosting,adminCosts,-42.1,self_employment,2026-06-13T02:11:56.280704
 TXN00050,Client Invoice - Acme Corp Ltd,turnover,1500.0,self_employment,2026-06-13T02:11:58.379420
 TXN00051,EE Mobile - Business Plan,adminCosts,-48.0,self_employment,2026-06-13T02:17:59.864967
+TXN00052,Tesco Stores - Office Supplies,adminCosts,-22.5,self_employment,2026-06-13T09:20:33.904534
+TXN00053,British Gas Business - Office Power,premisesRunningCosts,-65.3,self_employment,2026-06-13T09:20:50.440567
+TXN00054,Starbucks Coffee - Working Lunch,adminCosts,-5.4,self_employment,2026-06-13T09:20:53.007698
+TXN00055,Uber BV - Business Trip,businessEntertainmentCosts,-14.2,self_employment,2026-06-13T09:21:07.593826
+TXN00056,British Gas Business - Office Power,premisesRunningCosts,-78.2,self_employment,2026-06-13T09:21:54.606789
+TXN00057,Adobe Creative Cloud - Monthly Sub,adminCosts,-49.99,self_employment,2026-06-13T09:22:12.682496
+TXN00058,Umbrella Contract Pay,turnover,1000.0,self_employment,2026-06-13T09:22:25.074353
+TXN00059,Ryman Stationery,adminCosts,-8.5,self_employment,2026-06-13T09:22:44.608544
+TXN00060,British Gas Business - Office Power,premisesRunningCosts,-65.3,self_employment,2026-06-13T09:22:47.671435
+TXN00061,Hiscox Insurance - Professional Indemnity,professionalFees,-22.5,self_employment,2026-06-13T09:23:31.522883
+TXN00062,Stripe Transfer,turnover,412.0,self_employment,2026-06-13T09:23:33.272911
+TXN00063,AWS EMEA - Cloud Hosting,adminCosts,-8.9,self_employment,2026-06-13T09:23:35.656748
+TXN00064,Microsoft 365 Business,adminCosts,-9.4,self_employment,2026-06-13T09:23:37.260558
+TXN00065,Trainline - Rail Travel Ticket,carVanTravelExpenses,-32.0,self_employment,2026-06-13T09:23:39.336139
+TXN00066,Ryman Stationery,adminCosts,-14.25,self_employment,2026-06-13T09:23:41.104444
+TXN00067,Google Workspace - G Suite,adminCosts,-4.6,self_employment,2026-06-13T09:23:42.534678
+TXN00068,Currys PC World - Computer Peripheral,adminCosts,-29.99,self_employment,2026-06-13T09:23:48.124848
+TXN00069,TfL Travel Charge - Underground,carVanTravelExpenses,-7.2,self_employment,2026-06-13T09:23:50.436816
+TXN00070,Slack Technologies - Monthly Plan,adminCosts,-6.3,self_employment,2026-06-13T09:23:52.301822
+TXN00071,DigitalOcean Cloud Services,adminCosts,-5.0,self_employment,2026-06-13T09:23:53.487736
+TXN00072,EE Mobile - Business Plan,adminCosts,-42.5,self_employment,2026-06-13T09:23:54.953006
+TXN00073,Project Milestone - Globex UK,turnover,1800.0,self_employment,2026-06-13T09:23:56.819417
+TXN00074,BT Business Broadband,premisesRunningCosts,-39.99,self_employment,2026-06-13T09:24:02.074288
+TXN00075,WeWork London - Monthly Membership,maintenanceCosts,-220.0,self_employment,2026-06-13T09:24:08.769628
+PROP0001,Direct Line - Landlord Insurance,otherExpenses,-24.5,uk_property,2026-06-13T09:28:00.504288
+PROP0002,Savills UK - Fully Managed Service Fee,costOfServices,-120.0,uk_property,2026-06-13T09:28:19.932052
+PROP0003,Rent Payment - Flat 4B High Street,periodAmount,1250.0,uk_property,2026-06-13T09:28:28.734773
+PROP0004,Local Plumber - Repair Leaking Tap,repairsAndMaintenance,-65.0,uk_property,2026-06-13T09:28:34.769224
+PROP0005,Barclays - Property Account Fee,residentialFinancialCosts,-5.5,uk_property,2026-06-13T09:28:47.833678
+PROP0006,Rent Payment - 12 Church Road,otherIncome,1350.0,uk_property,2026-06-13T09:28:52.332948
+PROP0007,Local Handyman - Gutter Cleaning,repairsAndMaintenance,-110.0,uk_property,2026-06-13T09:28:57.220332
+PROP0008,Tenant Rent - 45 Meadow Lane,otherIncome,750.0,uk_property,2026-06-13T09:29:00.918348
+PROP0009,B&Q Store - Maintenance Materials,repairsAndMaintenance,-68.2,uk_property,2026-06-13T09:29:14.496735
+PROP0010,Thames Water - Rental Property,premisesRunningCosts,-31.1,uk_property,2026-06-13T09:29:21.051510
+PROP0011,Foxtons Letting - Management Fee,costOfServices,-85.0,uk_property,2026-06-13T09:29:26.782667
+PROP0012,Property Management Ltd - Quarterly Service Charge,costOfServices,-380.0,uk_property,2026-06-13T09:29:36.812589
+PROP0013,Purplebricks - Tenant Find Fee,costOfServices,-299.0,uk_property,2026-06-13T09:29:39.922594
+PROP0014,Argos - Replacement Mattress for Tenant,repairsAndMaintenance,-120.0,uk_property,2026-06-13T09:29:43.564974
+PROP0015,Savills UK - Fully Managed Service Fee,costOfServices,-180.0,uk_property,2026-06-13T09:29:46.795689
+PROP0016,Foxtons Letting - Management Fee,costOfServices,-110.0,uk_property,2026-06-13T09:29:48.998216
+PROP0017,Property Management Ltd - Quarterly Service Charge,costOfServices,-450.0,uk_property,2026-06-13T09:29:52.701869
+PROP0018,Thames Water - Rental Property,premisesRunningCosts,-24.2,uk_property,2026-06-13T09:30:07.066381
+PROP0019,Nice & Bright Electrical - EICR Certificate,premisesRunningCosts,-150.0,uk_property,2026-06-13T09:30:09.817666
+PROP0020,Estates Ground Rent - Annual Charge,premisesRunningCosts,-50.0,uk_property,2026-06-13T09:30:13.783894
+PROP0021,Nice & Bright Electrical - EICR Certificate,premisesRunningCosts,-150.0,uk_property,2026-06-13T09:30:15.865276
+PROP0022,Gas Safe Register - CP12 Certificate,premisesRunningCosts,-90.0,uk_property,2026-06-13T09:30:17.556660
+PROP0023,Tenant Rent - 45 Meadow Lane,otherIncome,750.0,uk_property,2026-06-13T09:30:19.952342
+PROP0024,Direct Line - Landlord Insurance,costOfServices,-24.5,uk_property,2026-06-13T09:30:28.316859
+PROP0025,British Gas - Landlord Boiler Service,repairsAndMaintenance,-78.0,uk_property,2026-06-13T09:30:36.907887
+PROP0026,Rent Payment - Flat 4B High Street,otherIncome,850.0,uk_property,2026-06-13T09:30:40.263164
+PROP0027,Alan Boswell - Building & Building Insurance,otherExpenses,-31.0,uk_property,2026-06-13T09:31:11.630880
+PROP0028,Foxtons Letting - Management Fee,costOfServices,-135.0,uk_property,2026-06-13T09:31:13.915322
+PROP0029,Rent Payment - 12 Church Road,periodAmount,1650.0,uk_property,2026-06-13T09:31:18.244126
+PROP0030,Local Handyman - Gutter Cleaning,repairsAndMaintenance,-80.0,uk_property,2026-06-13T09:31:20.460189
+PROP0031,EDF Energy - Standing Charge Void Period,premisesRunningCosts,-19.8,uk_property,2026-06-13T09:31:51.480286
+PROP0032,Foxtons Letting - Management Fee,costOfServices,-150.0,uk_property,2026-06-13T09:31:53.711656
+PROP0033,Local Plumber - Repair Leaking Tap,repairsAndMaintenance,-120.0,uk_property,2026-06-13T09:31:55.359820
+PROP0034,Direct Line - Landlord Insurance,otherExpenses,-28.9,uk_property,2026-06-13T09:31:57.770361
+PROP0035,Rent Payment - 12 Church Road,periodAmount,1350.0,uk_property,2026-06-13T09:31:59.392509
+PROP0036,Rent Payment - Flat 4B High Street,periodAmount,950.0,uk_property,2026-06-13T09:32:00.298396
+PROP0037,Local Council - Council Tax Void Period,otherExpenses,-145.0,uk_property,2026-06-13T09:32:05.310694
+PROP0038,EDF Energy - Standing Charge Void Period,premisesRunningCosts,-19.8,uk_property,2026-06-13T09:32:07.232443
+PROP0039,Tenancy Deposit (Protected),periodAmount,1500.0,uk_property,2026-06-13T09:32:09.796225
+PROP0039,Tenancy Deposit (Protected),otherIncome,1500.0,uk_property,2026-06-13T09:32:15.410315
+PROP0040,Property Management Ltd - Quarterly Service Charge,otherExpenses,-250.0,uk_property,2026-06-13T09:32:28.128299
+PROP0041,Screwfix - Replacement Door Locks,repairsAndMaintenance,-14.99,uk_property,2026-06-13T09:32:30.943070
+PROP0042,Foxtons Letting - Management Fee,costOfServices,-135.0,uk_property,2026-06-13T09:32:39.716278
+PROP0043,Foxtons Letting - Management Fee,costOfServices,-135.0,uk_property,2026-06-13T09:32:41.241263
+PROP0044,Local Council - Council Tax Void Period,otherExpenses,-110.0,uk_property,2026-06-13T09:32:44.581540
+PROP0045,Property Management Ltd - Quarterly Service Charge,costOfServices,-380.0,uk_property,2026-06-13T09:32:46.309079
+PROP0046,Currys Business - Replacement Washing Machine,repairsAndMaintenance,-289.0,uk_property,2026-06-13T09:32:48.895538
+PROP0047,Foxtons Letting - Management Fee,costOfServices,-110.0,uk_property,2026-06-13T09:32:51.840587
+PROP0048,DPS - Tenancy Deposit Scheme Fee,costOfServices,-15.0,uk_property,2026-06-13T09:32:53.407717
+PROP0049,Local Plumber - Repair Leaking Tap,repairsAndMaintenance,-85.0,uk_property,2026-06-13T09:32:54.965477
+PROP0050,Rent Payment - 12 Church Road,periodAmount,1500.0,uk_property,2026-06-13T09:32:58.233240
+PROP0051,Screwfix - Replacement Door Locks,repairsAndMaintenance,-32.5,uk_property,2026-06-13T09:36:03.373745

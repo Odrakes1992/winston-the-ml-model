@@ -14,6 +14,7 @@ from app.schemas import (
     BatchPredictRequest,
     BatchPredictResponse,
     HealthResponse,
+    TransactionInput,
 )
 
 logging.basicConfig(
@@ -257,4 +258,52 @@ async def categorise_transaction(transaction_id: str, request: CategoriseRequest
         category=request.category,
         saved_to_corrections=True,
         reviewed_marked=reviewed_marked,
+    )
+
+
+class PredictRequest(BaseModel):
+    id: str
+    description: str
+    amount: Optional[float] = None
+    business_type: str = "self_employment"
+
+
+class MLSuggestion(BaseModel):
+    category: str
+    confidence: float
+    alternatives: list[dict]
+    source: str
+
+    model_config = {"protected_namespaces": ()}
+
+
+@app.post("/predict", response_model=MLSuggestion, tags=["Categorisation"])
+def predict(request: PredictRequest):
+    """
+    Single-transaction prediction endpoint for the annotation UI.
+    Returns a suggestion the frontend can pre-highlight.
+    Returns 204 if no model is loaded rather than erroring,
+    so the frontend can silently degrade.
+    """
+    try:
+        clf = get_classifier(request.business_type)
+    except FileNotFoundError:
+        # No model loaded yet -- frontend handles this silently
+        from fastapi.responses import Response
+
+        return Response(status_code=204)
+
+    txn = TransactionInput(
+        id=request.id,
+        description=request.description,
+        amount=request.amount,
+        business_type=request.business_type,
+    )
+    result = clf.predict(txn)
+
+    return MLSuggestion(
+        category=result.category,
+        confidence=result.confidence,
+        alternatives=[a.model_dump() for a in result.alternatives],
+        source=result.source,
     )

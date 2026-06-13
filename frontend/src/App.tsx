@@ -138,7 +138,12 @@ function App() {
         const response = await fetch(`${baseUrl}/predict`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: txId, description, amount: amount || 0 }),
+          body: JSON.stringify({
+            id: txId,
+            description,
+            amount: amount || 0,
+            businessType: businessType,
+          }),
         });
         if (response.ok) {
           const suggestion = (await response.json()) as MLSuggestion;
