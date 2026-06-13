@@ -1,113 +1,102 @@
+import json
 import logging
-from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
+import joblib
+import numpy as np
 
-from app.classifier import get_classifier, reload_classifier
-from app.schemas import (
-    BatchPredictRequest,
-    BatchPredictResponse,
-    HealthResponse,
-)
+from app.schemas import PredictionResult, TransactionInput, Alternative
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(name)s - %(message)s",
-)
 logger = logging.getLogger(__name__)
 
-BUSINESS_TYPES = ["self_employment", "uk_property"]
+CONFIDENCE_THRESHOLD = 0.6
+OUTPUT_DIR = Path("output")
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    logger.info("Loading classifiers...")
-    for bt in BUSINESS_TYPES:
-        try:
-            get_classifier(bt)
-        except FileNotFoundError as e:
-            logger.warning(str(e))
-    yield
-    logger.info("Shutting down")
+class TransactionClassifier:
+    """
+    Wraps the trained sklearn pipeline produced by scripts/train.py.
+    Loaded once at startup; predict() is a fast in-memory operation.
+    """
 
+    def __init__(self, business_type: str = "self_employment"):
+        self.business_type = business_type
+        self.version: str = "unknown"
+        self.threshold: float = CONFIDENCE_THRESHOLD
+        self.categories: list[str] = []
+        self._load()
 
-app = FastAPI(
-    title="Otis Transaction Classifier",
-    description=(
-        "Categorises bank transaction descriptions into HMRC categories "
-        "for self-employment and UK property tax returns."
-    ),
-    version="1.0.0",
-    lifespan=lifespan,
-)
+    def _load(self) -> None:
+        pipeline_path = OUTPUT_DIR / f"pipeline_{self.business_type}.joblib"
+        meta_path = OUTPUT_DIR / f"meta_{self.business_type}.json"
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
-@app.get("/health", response_model=HealthResponse, tags=["Meta"])
-def health():
-    loaded = []
-    version = "none"
-    for bt in BUSINESS_TYPES:
-        try:
-            clf = get_classifier(bt)
-            loaded.append(bt)
-            version = clf.version
-        except FileNotFoundError:
-            pass
-
-    return HealthResponse(
-        status="ok" if loaded else "degraded -- no models loaded",
-        models_loaded=loaded,
-        classifier_version=version,
-    )
-
-
-@app.post("/categorise", response_model=BatchPredictResponse, tags=["Categorisation"])
-def categorise(request: BatchPredictRequest):
-    if not request.transactions:
-        raise HTTPException(status_code=400, detail="No transactions provided")
-
-    results = []
-    version = "unknown"
-
-    for txn in request.transactions:
-        try:
-            clf = get_classifier(txn.business_type)
-            version = clf.version
-        except FileNotFoundError:
-            raise HTTPException(
-                status_code=503,
-                detail=f"No model loaded for business_type: {txn.business_type}. Run train.py first.",
+        if not pipeline_path.exists():
+            raise FileNotFoundError(
+                f"{pipeline_path} not found. "
+                f"Run: python scripts/train.py --business-type {self.business_type}"
             )
-        results.append(clf.predict(txn))
 
-    return BatchPredictResponse(results=results, classifier_version=version)
+        self.pipeline = joblib.load(pipeline_path)
+
+        if meta_path.exists():
+            with open(meta_path) as f:
+                meta = json.load(f)
+            self.version = meta.get("version", "unknown")
+            self.threshold = meta.get("threshold", CONFIDENCE_THRESHOLD)
+            self.categories = meta.get("categories", [])
+
+        logger.info(
+            "Loaded pipeline_%s.joblib version=%s",
+            self.business_type, self.version,
+        )
+
+    def reload(self) -> None:
+        """Hot-reload the pipeline without restarting the service."""
+        self._load()
+
+    def predict(self, transaction: TransactionInput) -> PredictionResult:
+        description = transaction.description.upper().strip()
+
+        probabilities = self.pipeline.predict_proba([description])[0]
+        classes = self.pipeline.classes_
+        top_indices = np.argsort(probabilities)[::-1]
+
+        top_category = classes[top_indices[0]]
+        top_confidence = float(probabilities[top_indices[0]])
+
+        alternatives = [
+            Alternative(
+                category=classes[i],
+                confidence=round(float(probabilities[i]), 3),
+            )
+            for i in top_indices[1:4]
+        ]
+
+        return PredictionResult(
+            id=transaction.id,
+            description=transaction.description,
+            category=(
+                top_category
+                if top_confidence >= self.threshold
+                else "notCategorised"
+            ),
+            confidence=round(top_confidence, 3),
+            alternatives=alternatives,
+            source="ml",
+        )
 
 
-@app.post("/reload", tags=["Meta"])
-def reload_models():
-    """
-    Hot-reload rules files without restarting the service.
-    Call this after copying a newly trained rules file into output/.
-    """
-    reloaded = []
-    errors = []
+_classifiers: dict[str, TransactionClassifier] = {}
 
-    for bt in BUSINESS_TYPES:
-        try:
-            reload_classifier(bt)
-            reloaded.append(bt)
-        except FileNotFoundError as e:
-            errors.append(str(e))
 
-    return {
-        "reloaded": reloaded,
-        "errors": errors,
-    }
+def get_classifier(business_type: str = "self_employment") -> TransactionClassifier:
+    if business_type not in _classifiers:
+        _classifiers[business_type] = TransactionClassifier(business_type)
+    return _classifiers[business_type]
+
+
+def reload_classifier(business_type: str = "self_employment") -> None:
+    if business_type in _classifiers:
+        _classifiers[business_type].reload()
+    else:
+        _classifiers[business_type] = TransactionClassifier(business_type)
