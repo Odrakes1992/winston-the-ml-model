@@ -91,6 +91,25 @@ def health():
     )
 
 
+####
+####// ============ TODO: Import Screen ============
+####// When the model has 200+ labelled examples per category and confidence scores
+# // are reliable, add an import view (AppView = "import" | "annotate") that lets
+# // the user upload a CSV of raw transactions before the annotation queue loads.
+# //
+# // Flow:
+# //   1. Parse CSV client-side with papaparse (columns: id, description, amount)
+# //   2. Preview table with column mapping confirmation
+# //   3a. "Run model + queue low confidence" → POST /categorise?save_approved=true&auto_approve_threshold=0.85
+# //       Auto-approves confident predictions, sends uncertain ones to pending queue
+# //   3b. "Queue all for review" → POST /transactions/pending/batch
+# //       Skips the model entirely, useful for early-stage manual labelling
+# //   4. Show summary: "142 auto-approved, 58 sent to review" → "Start reviewing" button
+# //
+# // Not worth building until the model is producing confidence ≥0.85 reliably.
+# // Check evaluate.py F1 scores before enabling auto-approve in production.
+
+
 @app.post("/categorise", response_model=BatchPredictResponse, tags=["Categorisation"])
 def categorise(request: BatchPredictRequest):
     if not request.transactions:
