@@ -125,3 +125,8 @@ PROP0048,DPS - Tenancy Deposit Scheme Fee,costOfServices,-15.0,uk_property,2026-
 PROP0049,Local Plumber - Repair Leaking Tap,repairsAndMaintenance,-85.0,uk_property,2026-06-13T09:32:54.965477
 PROP0050,Rent Payment - 12 Church Road,periodAmount,1500.0,uk_property,2026-06-13T09:32:58.233240
 PROP0051,Screwfix - Replacement Door Locks,repairsAndMaintenance,-32.5,uk_property,2026-06-13T09:36:03.373745
+PROP0052,B&Q Store - Maintenance Materials,premiumsOfLeaseGrant,-68.2,uk_property,2026-06-13T10:10:42.662295
+PROP0053,Savills UK - Fully Managed Service Fee,reversePremiums,-180.0,uk_property,2026-06-13T10:10:44.012365
+PROP0054,Room Rental - HMO Property House,residentialFinancialCosts,450.0,uk_property,2026-06-13T10:10:45.030864
+PROP0055,Rent Payment - 12 Church Road,periodAmount,1350.0,uk_property,2026-06-13T12:31:40.472335
+PROP0056,Foxtons Letting - Management Fee,costOfServices,-150.0,uk_property,2026-06-13T12:33:49.796822

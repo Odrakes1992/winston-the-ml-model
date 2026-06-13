@@ -125,11 +125,11 @@ PROP0048,DPS - Tenancy Deposit Scheme Fee,-15.00,uk_property,true,2026-06-13T09:
 PROP0049,Local Plumber - Repair Leaking Tap,-85.00,uk_property,true,2026-06-13T09:32:54.970349,repairsAndMaintenance
 PROP0050,Rent Payment - 12 Church Road,1500.00,uk_property,true,2026-06-13T09:32:58.235539,periodAmount
 PROP0051,Screwfix - Replacement Door Locks,-32.50,uk_property,true,2026-06-13T09:36:03.375571,repairsAndMaintenance
-PROP0052,B&Q Store - Maintenance Materials,-68.20,uk_property,False,,
-PROP0053,Savills UK - Fully Managed Service Fee,-180.00,uk_property,False,,
-PROP0054,Room Rental - HMO Property House,450.00,uk_property,False,,
-PROP0055,Rent Payment - 12 Church Road,1350.00,uk_property,False,,
-PROP0056,Foxtons Letting - Management Fee,-150.00,uk_property,False,,
+PROP0052,B&Q Store - Maintenance Materials,-68.20,uk_property,true,2026-06-13T10:10:42.665558,premiumsOfLeaseGrant
+PROP0053,Savills UK - Fully Managed Service Fee,-180.00,uk_property,true,2026-06-13T10:10:44.013369,reversePremiums
+PROP0054,Room Rental - HMO Property House,450.00,uk_property,true,2026-06-13T10:10:45.031987,residentialFinancialCosts
+PROP0055,Rent Payment - 12 Church Road,1350.00,uk_property,true,2026-06-13T12:31:40.476030,periodAmount
+PROP0056,Foxtons Letting - Management Fee,-150.00,uk_property,true,2026-06-13T12:33:49.799846,costOfServices
 PROP0057,Rent Payment - 12 Church Road,1650.00,uk_property,False,,
 PROP0058,Property Management Ltd - Quarterly Service Charge,-380.00,uk_property,False,,
 PROP0059,Currys Business - Replacement Washing Machine,-349.00,uk_property,False,,
