@@ -1,10 +1,10 @@
 description,category
-RENT RECEIVED,rentalIncome
-TENANT PAYMENT,rentalIncome
-PROPERTY RENT,rentalIncome
-LETTING INCOME,rentalIncome
-MONTHLY RENT,rentalIncome
-RENTAL PAYMENT,rentalIncome
+RENT RECEIVED,periodAmount
+TENANT PAYMENT,periodAmount
+PROPERTY RENT,periodAmount
+LETTING INCOME,periodAmount
+MONTHLY RENT,periodAmount
+RENTAL PAYMENT,periodAmount
 GROUND RENT,premisesRunningCosts
 SERVICE CHARGE,premisesRunningCosts
 LANDLORD INSURANCE,premisesRunningCosts

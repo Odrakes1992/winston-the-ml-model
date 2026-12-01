@@ -1,3 +1,4 @@
+id,description,category,amount,business_type,timestamp
 TXN00001,EE Mobile - Business Plan,adminCosts,-48.0,self_employment,2026-06-13T02:07:23.656311
 TXN00002,Hiscox Insurance - Professional Indemnity,professionalFees,-22.5,self_employment,2026-06-13T02:07:52.752349
 TXN00003,British Gas Business - Office Power,premisesRunningCosts,-92.4,self_employment,2026-06-13T02:08:23.834701
@@ -73,11 +74,11 @@ TXN00072,EE Mobile - Business Plan,adminCosts,-42.5,self_employment,2026-06-13T0
 TXN00073,Project Milestone - Globex UK,turnover,1800.0,self_employment,2026-06-13T09:23:56.819417
 TXN00074,BT Business Broadband,premisesRunningCosts,-39.99,self_employment,2026-06-13T09:24:02.074288
 TXN00075,WeWork London - Monthly Membership,maintenanceCosts,-220.0,self_employment,2026-06-13T09:24:08.769628
-PROP0001,Direct Line - Landlord Insurance,otherExpenses,-24.5,uk_property,2026-06-13T09:28:00.504288
+PROP0001,Direct Line - Landlord Insurance,other,-24.5,uk_property,2026-06-13T09:28:00.504288
 PROP0002,Savills UK - Fully Managed Service Fee,costOfServices,-120.0,uk_property,2026-06-13T09:28:19.932052
 PROP0003,Rent Payment - Flat 4B High Street,periodAmount,1250.0,uk_property,2026-06-13T09:28:28.734773
 PROP0004,Local Plumber - Repair Leaking Tap,repairsAndMaintenance,-65.0,uk_property,2026-06-13T09:28:34.769224
-PROP0005,Barclays - Property Account Fee,residentialFinancialCosts,-5.5,uk_property,2026-06-13T09:28:47.833678
+PROP0005,Barclays - Property Account Fee,financialCosts,-5.5,uk_property,2026-06-13T09:28:47.833678
 PROP0006,Rent Payment - 12 Church Road,otherIncome,1350.0,uk_property,2026-06-13T09:28:52.332948
 PROP0007,Local Handyman - Gutter Cleaning,repairsAndMaintenance,-110.0,uk_property,2026-06-13T09:28:57.220332
 PROP0008,Tenant Rent - 45 Meadow Lane,otherIncome,750.0,uk_property,2026-06-13T09:29:00.918348
@@ -99,25 +100,25 @@ PROP0023,Tenant Rent - 45 Meadow Lane,otherIncome,750.0,uk_property,2026-06-13T0
 PROP0024,Direct Line - Landlord Insurance,costOfServices,-24.5,uk_property,2026-06-13T09:30:28.316859
 PROP0025,British Gas - Landlord Boiler Service,repairsAndMaintenance,-78.0,uk_property,2026-06-13T09:30:36.907887
 PROP0026,Rent Payment - Flat 4B High Street,otherIncome,850.0,uk_property,2026-06-13T09:30:40.263164
-PROP0027,Alan Boswell - Building & Building Insurance,otherExpenses,-31.0,uk_property,2026-06-13T09:31:11.630880
+PROP0027,Alan Boswell - Building & Building Insurance,other,-31.0,uk_property,2026-06-13T09:31:11.630880
 PROP0028,Foxtons Letting - Management Fee,costOfServices,-135.0,uk_property,2026-06-13T09:31:13.915322
 PROP0029,Rent Payment - 12 Church Road,periodAmount,1650.0,uk_property,2026-06-13T09:31:18.244126
 PROP0030,Local Handyman - Gutter Cleaning,repairsAndMaintenance,-80.0,uk_property,2026-06-13T09:31:20.460189
 PROP0031,EDF Energy - Standing Charge Void Period,premisesRunningCosts,-19.8,uk_property,2026-06-13T09:31:51.480286
 PROP0032,Foxtons Letting - Management Fee,costOfServices,-150.0,uk_property,2026-06-13T09:31:53.711656
 PROP0033,Local Plumber - Repair Leaking Tap,repairsAndMaintenance,-120.0,uk_property,2026-06-13T09:31:55.359820
-PROP0034,Direct Line - Landlord Insurance,otherExpenses,-28.9,uk_property,2026-06-13T09:31:57.770361
+PROP0034,Direct Line - Landlord Insurance,other,-28.9,uk_property,2026-06-13T09:31:57.770361
 PROP0035,Rent Payment - 12 Church Road,periodAmount,1350.0,uk_property,2026-06-13T09:31:59.392509
 PROP0036,Rent Payment - Flat 4B High Street,periodAmount,950.0,uk_property,2026-06-13T09:32:00.298396
-PROP0037,Local Council - Council Tax Void Period,otherExpenses,-145.0,uk_property,2026-06-13T09:32:05.310694
+PROP0037,Local Council - Council Tax Void Period,other,-145.0,uk_property,2026-06-13T09:32:05.310694
 PROP0038,EDF Energy - Standing Charge Void Period,premisesRunningCosts,-19.8,uk_property,2026-06-13T09:32:07.232443
 PROP0039,Tenancy Deposit (Protected),periodAmount,1500.0,uk_property,2026-06-13T09:32:09.796225
 PROP0039,Tenancy Deposit (Protected),otherIncome,1500.0,uk_property,2026-06-13T09:32:15.410315
-PROP0040,Property Management Ltd - Quarterly Service Charge,otherExpenses,-250.0,uk_property,2026-06-13T09:32:28.128299
+PROP0040,Property Management Ltd - Quarterly Service Charge,other,-250.0,uk_property,2026-06-13T09:32:28.128299
 PROP0041,Screwfix - Replacement Door Locks,repairsAndMaintenance,-14.99,uk_property,2026-06-13T09:32:30.943070
 PROP0042,Foxtons Letting - Management Fee,costOfServices,-135.0,uk_property,2026-06-13T09:32:39.716278
 PROP0043,Foxtons Letting - Management Fee,costOfServices,-135.0,uk_property,2026-06-13T09:32:41.241263
-PROP0044,Local Council - Council Tax Void Period,otherExpenses,-110.0,uk_property,2026-06-13T09:32:44.581540
+PROP0044,Local Council - Council Tax Void Period,other,-110.0,uk_property,2026-06-13T09:32:44.581540
 PROP0045,Property Management Ltd - Quarterly Service Charge,costOfServices,-380.0,uk_property,2026-06-13T09:32:46.309079
 PROP0046,Currys Business - Replacement Washing Machine,repairsAndMaintenance,-289.0,uk_property,2026-06-13T09:32:48.895538
 PROP0047,Foxtons Letting - Management Fee,costOfServices,-110.0,uk_property,2026-06-13T09:32:51.840587
@@ -127,9 +128,75 @@ PROP0050,Rent Payment - 12 Church Road,periodAmount,1500.0,uk_property,2026-06-1
 PROP0051,Screwfix - Replacement Door Locks,repairsAndMaintenance,-32.5,uk_property,2026-06-13T09:36:03.373745
 PROP0052,B&Q Store - Maintenance Materials,premiumsOfLeaseGrant,-68.2,uk_property,2026-06-13T10:10:42.662295
 PROP0053,Savills UK - Fully Managed Service Fee,reversePremiums,-180.0,uk_property,2026-06-13T10:10:44.012365
-PROP0054,Room Rental - HMO Property House,residentialFinancialCosts,450.0,uk_property,2026-06-13T10:10:45.030864
+PROP0054,Room Rental - HMO Property House,periodAmount,450.0,uk_property,2026-06-13T10:10:45.030864
 PROP0055,Rent Payment - 12 Church Road,periodAmount,1350.0,uk_property,2026-06-13T12:31:40.472335
 PROP0056,Foxtons Letting - Management Fee,costOfServices,-150.0,uk_property,2026-06-13T12:33:49.796822
 PROP0059,Currys Business - Replacement Washing Machine,repairsAndMaintenance,-349.0,uk_property,2026-06-13T13:03:03.418419
 PROP0060,Foxtons Letting - Management Fee,costOfServices,-110.0,uk_property,2026-06-13T13:03:06.148695
 PROP0061,Residential Landlords Association - Annual Sub,professionalFees,-85.0,uk_property,2026-06-13T13:03:10.097973
+PROP0057,Rent Payment - 12 Church Road,periodAmount,1650.0,uk_property,2026-06-13T14:08:28.313099
+PROP0058,Property Management Ltd - Quarterly Service Charge,premisesRunningCosts,-380.0,uk_property,2026-06-13T14:08:34.193523
+PROP0062,Direct Line - Landlord Insurance,premisesRunningCosts,-34.2,uk_property,2026-06-13T14:08:38.597048
+PROP0063,B&Q Store - Maintenance Materials,repairsAndMaintenance,-22.5,uk_property,2026-06-13T14:08:40.861556
+PROP0064,Room Rental - HMO Property House,periodAmount,600.0,uk_property,2026-06-13T14:08:46.725039
+PROP0065,B&Q Store - Maintenance Materials,repairsAndMaintenance,-45.8,uk_property,2026-06-13T14:08:53.863466
+PROP0066,Savills UK - Fully Managed Service Fee,costOfServices,-165.0,uk_property,2026-06-13T14:08:58.246957
+PROP0067,Currys Business - Replacement Washing Machine,repairsAndMaintenance,-349.0,uk_property,2026-06-13T14:09:00.547838
+PROP0068,Local Handyman - Gutter Cleaning,repairsAndMaintenance,-110.0,uk_property,2026-06-13T14:09:02.332281
+PROP0069,Rent Payment - 12 Church Road,periodAmount,1650.0,uk_property,2026-06-13T14:09:04.010475
+PROP0070,Thames Water - Rental Property,premisesRunningCosts,-24.2,uk_property,2026-06-13T14:09:11.814749
+PROP0071,Gas Safe Register - CP12 Certificate,repairsAndMaintenance,-75.0,uk_property,2026-06-13T14:09:13.945542
+PROP0072,Savills UK - Fully Managed Service Fee,costOfServices,-120.0,uk_property,2026-06-13T14:09:15.679896
+PROP0073,Barclays - Property Account Fee,costOfServices,-6.5,uk_property,2026-06-13T14:09:17.899627
+PROP0074,Tenant Rent - 45 Meadow Lane,periodAmount,800.0,uk_property,2026-06-13T14:09:19.686737
+PROP0075,Foxtons Letting - Management Fee,costOfServices,-85.0,uk_property,2026-06-13T14:09:21.973427
+TXN00001,Consulting Fees - Initech Europe,turnover,800.0,self_employment,2026-06-13T14:12:40.955551
+TXN00002,HMRC - VAT Payment,otherExpenses,-620.0,self_employment,2026-06-13T14:12:52.075291
+TXN00003,Sainsburys Supermarkets - Subsistence,otherExpenses,-4.5,self_employment,2026-06-13T14:12:55.801009
+TXN00004,Apple Store Online - MacBook Accessory,adminCosts,-129.0,self_employment,2026-06-13T14:12:59.587881
+TXN00005,Slack Technologies - Monthly Plan,adminCosts,-12.6,self_employment,2026-06-13T14:14:01.574351
+TXN00006,Hiscox Insurance - Professional Indemnity,adminCosts,-22.5,self_employment,2026-06-13T14:14:10.891020
+TXN00007,Consulting Fees - Initech Europe,turnover,800.0,self_employment,2026-06-13T14:14:15.156529
+TXN00008,Invoice Payment - Stark Industries UK,turnover,3100.0,self_employment,2026-06-13T14:14:16.455445
+TXN00009,Trainline - Rail Travel Ticket,carVanTravelExpenses,-32.0,self_employment,2026-06-13T14:14:19.356841
+TXN00010,Shell UK - Fuel,carVanTravelExpenses,-52.3,self_employment,2026-06-13T14:14:22.589396
+TXN00011,Tesco Stores - Office Supplies,adminCosts,-5.2,self_employment,2026-06-13T14:14:27.667767
+TXN00012,Amazon UK Marketplace - Stationery,adminCosts,-45.0,self_employment,2026-06-13T14:14:29.720832
+TXN00013,Tesco Stores - Office Supplies,adminCosts,-14.3,self_employment,2026-06-13T14:14:31.064334
+TXN00014,Direct Deposit - Wayne Enterprises,turnover,2000.0,self_employment,2026-06-13T14:14:33.592335
+TXN00015,Currys PC World - Computer Peripheral,adminCosts,-89.99,self_employment,2026-06-13T14:14:39.097338
+TXN00016,Umbrella Contract Pay,turnover,1000.0,self_employment,2026-06-13T14:14:41.009045
+TXN00017,Google Workspace - G Suite,adminCosts,-9.2,self_employment,2026-06-13T14:14:42.737136
+TXN00018,Xero UK Ltd - Accounting Software,adminCosts,-32.0,self_employment,2026-06-13T14:14:44.306256
+TXN00019,GitHub Pro Subscription,adminCosts,-4.0,self_employment,2026-06-13T14:14:45.517662
+TXN00020,HMRC - VAT Payment,otherExpenses,-350.0,self_employment,2026-06-13T14:14:48.222181
+TXN00021,Zoom Video Communications,adminCosts,-15.99,self_employment,2026-06-13T14:14:50.739674
+TXN00022,Xero UK Ltd - Accounting Software,adminCosts,-32.0,self_employment,2026-06-13T14:14:53.089477
+TXN00023,Amazon UK Marketplace - Stationery,adminCosts,-12.99,self_employment,2026-06-13T14:14:54.611001
+TXN00024,Canva Pro Subscription,adminCosts,-10.99,self_employment,2026-06-13T14:14:56.102634
+TXN00025,Regus Office Space - Day Pass,premisesRunningCosts,-35.0,self_employment,2026-06-13T14:15:00.670262
+TXN00026,Stripe Transfer,turnover,150.0,self_employment,2026-06-13T14:15:02.635812
+TXN00027,British Gas Business - Office Power,premisesRunningCosts,-65.3,self_employment,2026-06-13T14:15:20.652498
+TXN00028,Apple Store Online - MacBook Accessory,adminCosts,-35.0,self_employment,2026-06-13T14:15:23.750598
+TXN00029,Adobe Creative Cloud - Monthly Sub,adminCosts,-52.28,self_employment,2026-06-13T14:15:27.382247
+TXN00030,Stripe Transfer,turnover,412.0,self_employment,2026-06-13T14:15:29.620515
+TXN00031,Stripe Transfer,turnover,285.4,self_employment,2026-06-13T14:15:30.689082
+TXN00032,Client Invoice - Acme Corp Ltd,turnover,1500.0,self_employment,2026-06-13T14:15:32.199697
+TXN00033,Amazon UK Marketplace - Stationery,adminCosts,-12.99,self_employment,2026-06-13T14:16:46.884944
+TXN00034,Ryman Stationery,adminCosts,-8.5,self_employment,2026-06-13T14:16:47.866333
+TXN00035,Canva Pro Subscription,adminCosts,-10.99,self_employment,2026-06-13T14:16:48.904641
+TXN00036,Costa Coffee,otherExpenses,-3.5,self_employment,2026-06-13T14:16:52.224146
+TXN00037,TfL Travel Charge - Underground,carVanTravelExpenses,-2.8,self_employment,2026-06-13T14:16:57.888716
+TXN00038,Apple Store Online - MacBook Accessory,adminCosts,-79.0,self_employment,2026-06-13T14:16:59.284210
+TXN00039,Client Invoice - Acme Corp Ltd,turnover,1500.0,self_employment,2026-06-13T14:17:00.850042
+TXN00040,DigitalOcean Cloud Services,adminCosts,-24.0,self_employment,2026-06-13T14:17:04.700396
+TXN00041,Apple Store Online - MacBook Accessory,adminCosts,-79.0,self_employment,2026-06-13T14:17:07.184124
+TXN00042,Sainsburys Supermarkets - Subsistence,otherExpenses,-6.8,self_employment,2026-06-13T14:17:09.904036
+TXN00043,Google Workspace - G Suite,adminCosts,-13.8,self_employment,2026-06-13T14:17:11.553133
+TXN00044,Umbrella Contract Pay,turnover,500.0,self_employment,2026-06-13T14:17:12.941815
+TXN00045,Costa Coffee,otherExpenses,-3.5,self_employment,2026-06-13T14:17:15.183932
+TXN00046,Slack Technologies - Monthly Plan,adminCosts,-12.6,self_employment,2026-06-13T14:17:16.821971
+TXN00047,Zoom Video Communications,adminCosts,-11.99,self_employment,2026-06-13T14:17:17.990841
+TXN00048,GitHub Pro Subscription,adminCosts,-3.2,self_employment,2026-06-13T14:17:18.936320
+TXN00049,Ryman Stationery,adminCosts,-8.5,self_employment,2026-06-13T14:17:19.770639
+TXN00050,Starbucks Coffee - Working Lunch,adminCosts,-8.6,self_employment,2026-06-13T14:17:20.620072
