@@ -47,10 +47,6 @@ export default function App() {
     goBack,
   } = useCategoriser();
 
-  // Check if we should show the hero (not connected or no transactions yet)
-  const showHero =
-    !apiUrl || (!loading && transactions.length === 0 && !isComplete);
-
   return (
     <main className="min-h-screen bg-background text-foreground">
       <CategoriserHeader

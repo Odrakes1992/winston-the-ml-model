@@ -52,18 +52,15 @@ export function useCategoriser() {
           body: JSON.stringify({
             id: txId,
             description,
-            amount: amount || 0,
-            businessType,
+            amount: amount ?? null,
+            business_type: businessType,
           }),
         });
-        if (response.ok) {
+        // 204 = no model trained yet. The backend applies the confidence
+        // threshold and returns notCategorised below it.
+        if (response.status === 200) {
           const suggestion = (await response.json()) as MLSuggestion;
-          if (
-            suggestion &&
-            suggestion.category &&
-            suggestion.confidence > 0.6 &&
-            suggestion.category !== "notCategorised"
-          ) {
+          if (suggestion?.category && suggestion.category !== "notCategorised") {
             setMlSuggestion({
               category: suggestion.category,
               confidence: suggestion.confidence,
