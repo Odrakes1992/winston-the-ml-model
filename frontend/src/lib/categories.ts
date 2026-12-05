@@ -41,23 +41,25 @@ const SELF_EMPLOYMENT_LABELS: CategoryLabels = {
   taxTakenOffTradingIncome: "Tax Taken Off Trading Income",
 };
 
+// Keys must match backend/app/categories.py (and the MTD form field names).
 const UK_PROPERTY_LABELS: CategoryLabels = {
-  periodAmount: "Period Amount",
+  periodAmount: "Rental Income (Period Amount)",
   premiumsOfLeaseGrant: "Premiums of Lease Grant",
   reversePremiums: "Reverse Premiums",
-  rentARoomIncome: "Rent a Room Income",
   otherIncome: "Other Property Income",
   taxDeducted: "Tax Deducted",
+  rentARoomIncome: "Rent a Room Income",
   premisesRunningCosts: "Premises Running Costs",
   repairsAndMaintenance: "Repairs & Maintenance",
-  residentialFinancialCosts: "Residential Financial Costs",
+  financialCosts: "Financial Costs",
   professionalFees: "Professional Fees",
   costOfServices: "Cost of Services",
   travelCosts: "Travel Costs",
+  residentialFinancialCost: "Residential Finance Costs (Mortgage Interest)",
   residentialFinancialCostsCarriedForward:
     "Residential Fin. Costs (Carried Forward)",
   rentARoomExpenses: "Rent a Room Expenses",
-  otherExpenses: "Other Property Expenses",
+  other: "Other Property Expenses",
 };
 
 export const CATEGORY_SETS: Record<BusinessType, CategorySet> = {

@@ -1,261 +1,164 @@
 # winston-ml
 
-Transaction categorisation model for Otis. Assigns HMRC categories to bank transaction descriptions for self-employment and UK property tax returns.
+Transaction categorisation model for Otis. Assigns HMRC MTD categories to bank transaction descriptions for self-employment and UK property.
 
-This repo is **never deployed**. It runs locally. The output files get copied into the main Otis Node backend and committed there.
+This repo is **never deployed**. You label data and train here, on your machine. Only the trained model files leave this repo.
 
----
-
-## How it works
-
-Training happens offline in this repo using scikit-learn. The trained pipeline is saved as a `.joblib` file alongside a small metadata JSON. These two files are the only things that cross into the Node repo.
-
-```
-winston-ml (this repo, never deployed)
-  data/seed_labels.csv  -->  scripts/train.py  -->  output/pipeline.joblib
-                                                     output/meta.json
-                                                          |
-                                                          v
-                             otis-backend/src/categorisation/
-                               pipeline_self_employment.joblib
-                               meta_self_employment.json
-                               matcher.ts   <-- calls the FastAPI service
+```text
+backend/data/*.csv  -->  scripts/train.py  -->  backend/output/pipeline_*.joblib + meta_*.json
+     ^                                                   |
+     |                                                   v
+ annotation UI (frontend/) <--- FastAPI (backend/app/) loads the model and suggests labels
 ```
 
-The FastAPI service in `app/` loads the pipeline at startup and handles inference. It is the thing your Node backend calls over HTTP.
+Getting the model into the Otis app is the next phase. The plan is to export the model to JSON and run inference in TypeScript, so nothing needs hosting.
 
 ---
 
 ## Repo structure
 
-```
-otis-ml/
+```text
+backend/
   app/
-    __init__.py
-    categories.py       HMRC category label definitions
-    classifier.py       Loads pipeline and scores transactions
-    main.py             FastAPI service
-    schemas.py          Pydantic request / response types
+    categories.py   The category list (= MTD form field names) and label aliases
+    classifier.py   Loads a trained pipeline and scores transactions
+    data.py         All CSV reading/writing + training data loader
+    main.py         FastAPI endpoints
+    schemas.py      Request/response models
   data/
-    seed_labels_self_employment.csv   Manually labelled training examples
-    seed_labels_uk_property.csv       Manually labelled training examples
-    user_corrections.csv              Exported from Firestore before retraining (gitignored)
+    seed_labels_self_employment.csv   Hand-written examples (description,category)
+    seed_labels_uk_property.csv       Hand-written examples (description,category)
+    user_corrections.csv              Labels saved from the annotation UI
+    pending_review.csv                Queue of transactions waiting to be labelled
+  output/           Trained model files (committed)
   scripts/
-    train.py            Reads CSVs, trains model, writes output/
-    evaluate.py         Cross-validation report -- run before deploying
-  output/               Generated files -- gitignored, copy to Node repo manually
-    pipeline_self_employment.joblib
-    meta_self_employment.json
-    pipeline_uk_property.joblib
-    meta_uk_property.json
-  requirements.txt
-  README.md
+    train.py        Validates data, prints a CV report, trains, saves to output/
+frontend/           Annotation UI (Vite + React)
 ```
 
 ---
 
 ## Setup
 
+Everything runs from `backend/` through `make` (run `make help` to list the commands):
+
 ```bash
-git clone https://github.com/your-org/winston-the-ml-model
-cd otis-ml
-
-python -m venv venv
-source venv/bin/activate
-
-pip install -r requirements.txt
+cd backend
+make install   # creates .venv, installs Python + frontend deps
 ```
+
+| Command        | What it does                                                         |
+| -------------- | -------------------------------------------------------------------- |
+| `make serve`   | Start the API on `localhost:8000` (docs at `/docs`)                   |
+| `make ui`      | Start the annotation UI (in a second terminal)                       |
+| `make train`   | Check labels, print CV report, train and save both models            |
+| `make report`  | Same checks and report, but saves nothing                            |
+| `make reload`  | Load newly trained models into a running API                         |
+| `make lint`    | Lint with ruff (`make format` to auto-format)                        |
+
+Add `BT=uk_property` or `BT=self_employment` to `train`/`report` to run one business type.
+
+---
+
+## Categories
+
+`backend/app/categories.py` is the source of truth. Every label **must** match the field name in the MTD quarterly form, because the model's output goes straight into that form. `frontend/src/lib/categories.ts` holds the display names and must use the same keys.
+
+**Aliases.** Old or alternative label names are accepted and converted automatically, both in training CSVs and in the API. For UK property:
+
+| You can write               | Stored / predicted as      |
+| --------------------------- | -------------------------- |
+| `rentalIncome`              | `periodAmount`             |
+| `residentialFinancialCosts` | `residentialFinancialCost` |
+| `otherExpenses`             | `other`                    |
+
+To add another, add it to `LABEL_ALIASES`.
+
+**Income vs expense.** Each category is either income or expense. At prediction time the amount's sign filters the options: a positive amount can only get an income category, and zero or negative can only get an expense category. `notCategorised` is allowed either way.
+
+**`notCategorised`** is a valid training label for personal or unidentifiable transactions. It is also what the classifier returns when its confidence is below the threshold (0.6, stored in `meta_*.json`).
+
+Self-employment categories: `turnover`, `other` (income), `costOfGoods`, `paymentsToSubcontractors`, `wagesAndStaffCosts`, `carVanTravelExpenses`, `premisesRunningCosts`, `maintenanceCosts`, `adminCosts`, `businessEntertainmentCosts`, `advertisingCosts`, `interestOnBankOtherLoans`, `financeCharges`, `irrecoverableDebts`, `professionalFees`, `depreciation`, `otherExpenses`, `taxTakenOffTradingIncome`.
+
+UK property categories: `periodAmount`, `premiumsOfLeaseGrant`, `reversePremiums`, `otherIncome`, `taxDeducted`, `rentARoomIncome` (income), `premisesRunningCosts`, `repairsAndMaintenance`, `financialCosts`, `professionalFees`, `costOfServices`, `travelCosts`, `residentialFinancialCost`, `residentialFinancialCostsCarriedForward`, `rentARoomExpenses`, `other`.
 
 ---
 
 ## Workflow
 
-### 1. Add training examples
+### 1. Add training data
 
-Open `data/seed_labels_self_employment.csv` and add rows:
+Either add rows to a seed file:
 
 ```csv
 description,category
 SCREWFIX BRISTOL 0042,costOfGoods
 STRIPE PAYOUT MAY,turnover
-EE MONTHLY BILL,phoneAndInternet
 ```
 
-Descriptions should be uppercase, exactly as they appear in bank feeds. Aim for at least 30 examples per category before your first training run.
+or label transactions in the annotation UI (step 3), which appends to `user_corrections.csv`.
 
-**Self-employment categories:**
+Seed descriptions should look like real bank feed text. Aim for at least 30 examples per category.
 
-| Category                     | What it covers                                                                                                                        |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `turnover`                   | Income, sales, client payments, payouts from Stripe / PayPal / GoCardless and other business receipts                                 |
-| `costOfGoods`                | Stock, raw materials, supplies, and items bought to sell on                                                                           |
-| `paymentsToSubcontractors`   | Payments made to subcontractors for work carried out for the business                                                                 |
-| `wagesAndStaffCosts`         | Salaries, wages, bonuses, pensions, employer NICs, agency staff, and staff training                                                   |
-| `carVanTravelExpenses`       | Fuel, parking, tolls, vehicle insurance, repairs, servicing, train or bus fares, flights, hotels, meals while travelling for business |
-| `premisesRunningCosts`       | Business rent, utilities, heating, lighting, internet, property insurance, security, business rates, and office running costs         |
-| `maintenanceCosts`           | Repairs and maintenance to business property, equipment, and tools (excluding capital improvements)                                   |
-| `adminCosts`                 | Stationery, postage, printing, office supplies, phone bills, broadband, and admin-related SaaS/software                               |
-| `businessEntertainmentCosts` | Client entertainment, hospitality, meals, and events (generally not tax deductible except limited staff entertainment)                |
-| `advertisingCosts`           | Advertising, marketing, website costs, design tools, mailshots, promotional materials, and campaigns                                  |
-| `interestOnBankOtherLoans`   | Interest on business loans, overdrafts, and borrowing used for business purposes                                                      |
-| `financeCharges`             | Bank charges, card processing fees, credit card charges, leasing costs, and hire-purchase interest                                    |
-| `irrecoverableDebts`         | Bad debts written off where customer payments cannot be recovered                                                                     |
-| `professionalFees`           | Accountant fees, legal fees, consultants, surveyors, and professional indemnity insurance                                             |
-| `depreciation`               | Depreciation of business assets (not directly allowable for tax; usually replaced by capital allowances)                              |
-| `otherExpenses`              | Other allowable business expenses such as protective clothing, uniforms, training courses, or miscellaneous deductible costs          |
-| `notCategorised`             | Personal transactions or transactions where a category cannot confidently be determined                                               |
-
-**UK property categories:**
-
-| Category                                  | What it covers                                                                                                             |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `rentalIncome`                            | Rent received from tenants and other property income                                                                       |
-| `premisesRunningCosts`                    | Ground rent, service charges, landlord insurance, utilities, council tax, and business rates paid by the landlord          |
-| `repairsAndMaintenance`                   | Repairs, decorating, boiler fixes, leak repairs, and general maintenance of the rental property                            |
-| `financialCosts`                          | Mortgage interest, loan interest, overdraft interest, and finance-related bank charges connected to the property business  |
-| `professionalFees`                        | Letting agent fees, accountancy, eviction legal fees, and other professional services related to the rental business       |
-| `costOfServices`                          | Cleaning, gardening, utility bills, water rates, and services paid by the landlord for tenants                             |
-| `travelCosts`                             | Travel for inspections, repairs, maintenance visits, and tenant meetings                                                   |
-| `residentialFinancialCost`                | Residential property finance costs subject to Section 24 restricted relief rules                                           |
-| `residentialFinancialCostsCarriedForward` | Residential finance costs carried forward because they could not be fully relieved in the current tax year                 |
-| `other`                                   | Advertising for tenants, office costs, phone costs, replacement domestic items relief, and other allowable rental expenses |
-| `notCategorised`                          | Personal transactions or transactions where a category cannot confidently be determined                                    |
-
-### 2. Train the model
+### 2. Train
 
 ```bash
-# Self-employment (default)
-python scripts/train.py
-
-# UK property
-python scripts/train.py --business-type uk_property
-
-# Include user corrections exported from Firestore
-python scripts/train.py --include-corrections
+cd backend
+make train                  # both business types
+make train BT=uk_property   # just one
+make report                 # report only, does not overwrite output/
 ```
 
-This writes two files per business type into `output/`:
+For each business type this:
 
-- `pipeline_{business_type}.joblib` -- the trained sklearn pipeline
-- `meta_{business_type}.json` -- version, threshold, category list
+- loads the seed labels **and** `user_corrections.csv`
+- fails if any label isn't in `categories.py`
+- **warns about conflicting labels**, where the same description has different categories. Fix these in the CSV, because they confuse the model.
+- prints a cross-validation report
+- writes `output/pipeline_{bt}.joblib` and `output/meta_{bt}.json`
 
-### 3. Evaluate before deploying
+Reading the report: F1 below 0.70 on a category means it needs more examples. Above 0.85 overall is good. Low scores with small data are expected.
+
+### 3. Label with the annotation UI
 
 ```bash
-python scripts/evaluate.py
-python scripts/evaluate.py --business-type uk_property
+make serve   # terminal 1
+make ui      # terminal 2
 ```
 
-Runs stratified cross-validation and prints a classification report. Check this before copying files across. Rough benchmarks:
-
-- F1 below 0.70 on a category -- add more training examples for it
-- F1 above 0.85 overall -- good to deploy
-- Low scores with a small dataset are normal and expected; they improve as you add more examples
-
-### 4. Copy output files into the Node repo
+Load transactions into the queue:
 
 ```bash
-cp output/pipeline_self_employment.joblib  ../otis-backend/src/categorisation/
-cp output/meta_self_employment.json        ../otis-backend/src/categorisation/
-cp output/pipeline_uk_property.joblib      ../otis-backend/src/categorisation/
-cp output/meta_uk_property.json            ../otis-backend/src/categorisation/
+curl -X POST http://localhost:8000/transactions/pending/batch \
+  -H "Content-Type: application/json" \
+  -d '[{"id": "TXN001", "description": "SCREWFIX BRISTOL", "amount": -43.2, "business_type": "self_employment"}]'
 ```
 
-Commit and push. Render redeploys automatically.
+The UI shows each queued transaction with the model's suggestion. Picking a category appends it to `user_corrections.csv`. A queued transaction counts as reviewed once a correction exists with the same business type, id **and** description, so reusing ids across batches is fine.
+
+After labelling, run `make train` and then `make reload` to load the new model without restarting.
+
+API docs: `http://localhost:8000/docs`.
 
 ---
 
 ## Retraining cadence
 
-Retrain quarterly, before each self-assessment deadline:
+Retrain quarterly, before each MTD deadline:
 
-1. Export user corrections from Firestore to `data/user_corrections.csv`
-2. Run `python scripts/train.py --include-corrections` for each business type
-3. Run `python scripts/evaluate.py` and check the report looks reasonable
-4. Copy the output files into the Node repo
-5. Commit and push
-
----
-
-## Running the FastAPI service locally
-
-The `app/` directory is the service your Node backend calls over HTTP. Run it locally to test end-to-end before deploying.
-
-```bash
-# Train first so output files exist
-python scripts/train.py
-python scripts/train.py --business-type uk_property
-
-# Start the service
-uvicorn app.main:app --reload --port 8000
-```
-
-Visit `http://localhost:8000/docs` for the interactive API explorer.
-
-**Example request:**
-
-```bash
-curl -X POST http://localhost:8000/categorise \
-  -H "Content-Type: application/json" \
-  -d '{
-    "transactions": [
-      {
-        "id": "txn_001",
-        "description": "SCREWFIX BRISTOL 0042",
-        "amount": -43.20,
-        "business_type": "self_employment"
-      },
-      {
-        "id": "txn_002",
-        "description": "STRIPE PAYOUT MAY",
-        "amount": 1250.00,
-        "business_type": "self_employment"
-      }
-    ]
-  }'
-```
-
-**Example response:**
-
-```json
-{
-  "results": [
-    {
-      "id": "txn_001",
-      "description": "SCREWFIX BRISTOL 0042",
-      "category": "costOfGoods",
-      "confidence": 0.82,
-      "alternatives": [
-        { "category": "premisesRunningCosts", "confidence": 0.11 },
-        { "category": "repairsAndMaintenance", "confidence": 0.04 }
-      ],
-      "source": "ml"
-    },
-    {
-      "id": "txn_002",
-      "description": "STRIPE PAYOUT MAY",
-      "category": "turnover",
-      "confidence": 0.74,
-      "alternatives": [{ "category": "financialCosts", "confidence": 0.12 }],
-      "source": "ml"
-    }
-  ],
-  "classifier_version": "v20260612"
-}
-```
-
-**Confidence below 0.6** returns `notCategorised` -- the transaction is surfaced to the user for manual review rather than being auto-assigned.
-
-**Hot-reload after copying new pipeline files** without restarting the service:
-
-```bash
-curl -X POST http://localhost:8000/reload
-```
+1. Add any newly reviewed transactions (from the queue, or exported from the app)
+2. `make train`, resolve any conflict warnings, and check the report
+3. Commit `data/` and `output/`
 
 ---
 
 ## Privacy
 
-- Train on transaction descriptions and categories only -- no account numbers, sort codes, or full names
-- `user_corrections.csv` is gitignored -- it contains real user data and must never be committed
-- Seed label CSVs contain no PII and are safe to commit
+- Train on descriptions and categories only: no account numbers, sort codes or names
+- `user_corrections.csv` is committed. It must only contain scrubbed descriptions that can't be tied to a person.
+
+---
+
+## Later
+
+- **Import screen** in the annotation UI: upload a CSV, auto-approve confident predictions and queue the rest. Worth building once confidence is reliably ≥ 0.85.

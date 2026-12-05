@@ -1,20 +1,23 @@
 {
-  "version": "v20260613",
+  "version": "v20261201",
   "business_type": "uk_property",
-  "trained_at": "2026-06-13T12:03:42.902924+00:00",
+  "trained_at": "2026-12-01T16:51:46.609857+00:00",
   "threshold": 0.6,
   "categories": [
     "costOfServices",
     "financialCosts",
     "notCategorised",
     "other",
+    "otherIncome",
+    "periodAmount",
     "premisesRunningCosts",
+    "premiumsOfLeaseGrant",
     "professionalFees",
-    "rentalIncome",
     "repairsAndMaintenance",
     "residentialFinancialCost",
     "residentialFinancialCostsCarriedForward",
+    "reversePremiums",
     "travelCosts"
   ],
-  "training_examples": 54
+  "training_examples": 130
 }
