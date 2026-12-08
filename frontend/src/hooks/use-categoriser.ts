@@ -7,6 +7,7 @@ import {
   type MLSuggestion,
   type Transaction,
 } from "@/lib/categories";
+import { csvToQueueRows } from "@/lib/csv";
 
 export function useCategoriser() {
   const [apiUrl, setApiUrl] = useState<string>("http://localhost:8000");
@@ -21,6 +22,8 @@ export function useCategoriser() {
 
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [uploading, setUploading] = useState<boolean>(false);
   const [syncingId, setSyncingId] = useState<string | null>(null);
   const [mlSuggestion, setMlSuggestion] = useState<MLSuggestion | null>(null);
   const [isComplete, setIsComplete] = useState<boolean>(false);
@@ -275,6 +278,50 @@ export function useCategoriser() {
 
   const connect = useCallback((url: string) => setApiUrl(url), []);
 
+  // Add a CSV of transactions to the review queue, then reload the queue.
+  const uploadCsv = useCallback(
+    async (file: File) => {
+      setError(null);
+      setNotice(null);
+      setUploading(true);
+      try {
+        const rows = csvToQueueRows(await file.text(), businessType);
+        if (rows.length === 0) throw new Error("No rows with a description");
+
+        const response = await fetch(`${apiUrl}/transactions/pending/batch`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(rows),
+        });
+        if (!response.ok) {
+          const body = await response.json().catch(() => ({}));
+          throw new Error(
+            typeof body.detail === "string"
+              ? body.detail
+              : `Upload failed: ${response.status}`
+          );
+        }
+
+        const forThisType = rows.filter(
+          (r) => r.business_type === businessType
+        ).length;
+        const other = rows.length - forThisType;
+        setNotice(
+          `Added ${rows.length} transactions from ${file.name}` +
+            (other ? ` (${other} for the other business type)` : "")
+        );
+        fetchTransactions(apiUrl, businessType, true);
+      } catch (err) {
+        setError(
+          `Upload error: ${err instanceof Error ? err.message : "Unknown error"}`
+        );
+      } finally {
+        setUploading(false);
+      }
+    },
+    [apiUrl, businessType, fetchTransactions]
+  );
+
   useEffect(() => {
     if (apiUrl) fetchTransactions(apiUrl, businessType, true);
   }, [apiUrl, businessType, fetchTransactions]);
@@ -332,10 +379,13 @@ export function useCategoriser() {
     currentCategoryKeys,
     loading,
     error,
+    notice,
+    uploading,
     syncingId,
     mlSuggestion,
     isComplete,
     connect,
+    uploadCsv,
     changeBusinessType,
     applyCategory,
     skipTransaction,

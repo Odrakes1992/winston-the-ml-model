@@ -1,7 +1,7 @@
 {
-  "version": "v20261201",
+  "version": "v20261208",
   "business_type": "self_employment",
-  "trained_at": "2026-12-01T16:51:46.521912+00:00",
+  "trained_at": "2026-12-08T00:53:45.672483+00:00",
   "threshold": 0.6,
   "categories": [
     "adminCosts",
@@ -15,6 +15,7 @@
     "irrecoverableDebts",
     "maintenanceCosts",
     "notCategorised",
+    "other",
     "otherExpenses",
     "paymentsToSubcontractors",
     "premisesRunningCosts",
@@ -22,5 +23,5 @@
     "turnover",
     "wagesAndStaffCosts"
   ],
-  "training_examples": 254
+  "training_examples": 326
 }

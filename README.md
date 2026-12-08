@@ -126,7 +126,9 @@ make serve   # terminal 1
 make ui      # terminal 2
 ```
 
-Load transactions into the queue:
+Load transactions into the queue with the **Upload CSV** button in the UI header. The CSV needs a header row with `description` and `amount` columns. `id` and `business_type` are optional: missing ids are generated, and a missing `business_type` uses the one selected in the UI. Amounts like `£1,250.00` and `(45.50)` are understood.
+
+You can also add rows directly to `data/pending_review.csv`, or use the API:
 
 ```bash
 curl -X POST http://localhost:8000/transactions/pending/batch \

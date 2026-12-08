@@ -4,6 +4,7 @@ import {
   ArrowRightIcon,
   CheckCircle2Icon,
   CircleAlertIcon,
+  UploadIcon,
 } from "lucide-react";
 import {
   Empty,
@@ -37,6 +38,9 @@ export default function App() {
     currentCategoryKeys,
     loading,
     error,
+    notice,
+    uploading,
+    uploadCsv,
     syncingId,
     mlSuggestion,
     isComplete,
@@ -52,7 +56,9 @@ export default function App() {
       <CategoriserHeader
         apiUrl={apiUrl}
         businessType={businessType}
+        uploading={uploading}
         onConnect={connect}
+        onUpload={uploadCsv}
         onBusinessTypeChange={changeBusinessType}
       />
 
@@ -60,8 +66,15 @@ export default function App() {
         {error && (
           <Alert variant="destructive">
             <CircleAlertIcon />
-            <AlertTitle>Connection error</AlertTitle>
+            <AlertTitle>Something went wrong</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
+        {notice && !error && (
+          <Alert>
+            <UploadIcon />
+            <AlertTitle>Upload complete</AlertTitle>
+            <AlertDescription>{notice}</AlertDescription>
           </Alert>
         )}
 
