@@ -128,8 +128,8 @@ def get_pending_transactions(business_type: BusinessType, limit: int = 50):
 
 @app.post("/transactions/pending/batch", tags=["Annotation"])
 def add_pending_transactions(transactions: list[TransactionInput]):
-    data.add_pending([t.model_dump() for t in transactions])
-    return {"status": "success", "added": len(transactions)}
+    added = data.add_pending([t.model_dump() for t in transactions])
+    return {"status": "success", "added": added}
 
 
 @app.post("/transactions/{transaction_id}/categorise", tags=["Annotation"])
