@@ -53,6 +53,7 @@ make install   # creates .venv, installs Python + frontend deps
 | `make ui`      | Start the annotation UI (in a second terminal)                       |
 | `make train`   | Check labels, print CV report, train and save both models            |
 | `make report`  | Same checks and report, but saves nothing                            |
+| `make import FILE=…` | Import a JSON dump from the MTD app (see below)                |
 | `make reload`  | Load newly trained models into a running API                         |
 | `make lint`    | Lint with ruff (`make format` to auto-format)                        |
 
@@ -142,15 +143,44 @@ After labelling, run `make train` and then `make reload` to load the new model w
 
 API docs: `http://localhost:8000/docs`.
 
+### 4. Import real submissions from the MTD app
+
+Export the categorised submissions from the database as JSON, put the file in `backend/data/imports/` (gitignored, because raw dumps can contain user hashes and references), then:
+
+```bash
+make import FILE=data/imports/dump.json DRY=1   # preview, writes nothing
+make import FILE=data/imports/dump.json
+```
+
+The expected shape:
+
+```json
+[{ "submissionId": "…", "formId": "self-employment-2027", "entries": [
+  { "id": 1, "description": "British Gas", "amount": -59.99, "suggestion": "premisesRunningCosts",
+    "finalCategory": "premisesRunningCosts", "confidence": 1, "wasOverridden": false } ] }]
+```
+
+The business type comes from `formId` (`self-employment-*`, `uk-property-*`). Foreign property is skipped for now. Rows are split by whether a person actually chose the category:
+
+| Row                                                                 | Goes to                                |
+| ------------------------------------------------------------------- | -------------------------------------- |
+| Overridden, or confidence ≤ 0.7 (the app didn't auto-apply it)      | `user_corrections.csv`                 |
+| Auto-applied by the rules engine (confidence > 0.7, not overridden) | Review queue: confirm in the UI        |
+
+Auto-applied rows go through the queue because the user may never have checked them. Training on them directly would teach the model to copy the rules engine, mistakes included. Add `TRUST=1` to send everything straight to corrections.
+
+Importing the same file twice adds nothing. Everything is validated before anything is written, so on an error nothing changes.
+
 ---
 
 ## Retraining cadence
 
 Retrain quarterly, before each MTD deadline:
 
-1. Add any newly reviewed transactions (from the queue, or exported from the app)
-2. `make train`, resolve any conflict warnings, and check the report
-3. Commit `data/` and `output/`
+1. Export from the MTD app and `make import FILE=…`
+2. Confirm the queued rows in the UI (`make serve` + `make ui`)
+3. `make train`, resolve any conflict warnings, and check the report
+4. Commit `data/` and `output/`
 
 ---
 

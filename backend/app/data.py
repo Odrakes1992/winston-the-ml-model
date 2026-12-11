@@ -29,7 +29,12 @@ CORRECTIONS_PATH = DATA_DIR / "user_corrections.csv"
 PENDING_REVIEW_PATH = DATA_DIR / "pending_review.csv"
 
 CORRECTIONS_COLUMNS = [
-    "id", "description", "category", "amount", "business_type", "timestamp",
+    "id",
+    "description",
+    "category",
+    "amount",
+    "business_type",
+    "timestamp",
 ]
 PENDING_COLUMNS = ["id", "description", "amount", "business_type"]
 
@@ -50,11 +55,30 @@ def _read_rows(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def _key(row: dict) -> tuple[str, str, str]:
+    return (row["business_type"], str(row["id"]), row["description"])
+
+
+def _append_new(path: Path, columns: list[str], rows: list[dict]) -> int:
+    """Append rows whose (business_type, id, description) isn't already in
+    the file. Returns how many were added."""
+    seen = {_key(r) for r in _read_rows(path)}
+    new = []
+    for r in rows:
+        if _key(r) not in seen:
+            seen.add(_key(r))
+            new.append(r)
+    if new:
+        _append_rows(path, columns, new)
+    return len(new)
+
+
 # ============ Annotation queue ============
 
 
-def add_pending(transactions: list[dict]) -> None:
-    _append_rows(PENDING_REVIEW_PATH, PENDING_COLUMNS, transactions)
+def add_pending(transactions: list[dict]) -> int:
+    """Add transactions to the queue, skipping ones already queued."""
+    return _append_new(PENDING_REVIEW_PATH, PENDING_COLUMNS, transactions)
 
 
 def get_pending(business_type: str, limit: int) -> list[dict]:
@@ -81,14 +105,27 @@ def save_correction(
     amount: float | None,
     business_type: str,
 ) -> None:
-    _append_rows(CORRECTIONS_PATH, CORRECTIONS_COLUMNS, [{
-        "id": transaction_id,
-        "description": description,
-        "category": category,
-        "amount": "" if amount is None else amount,
-        "business_type": business_type,
-        "timestamp": datetime.now().isoformat(),
-    }])
+    _append_rows(
+        CORRECTIONS_PATH,
+        CORRECTIONS_COLUMNS,
+        [
+            {
+                "id": transaction_id,
+                "description": description,
+                "category": category,
+                "amount": "" if amount is None else amount,
+                "business_type": business_type,
+                "timestamp": datetime.now().isoformat(),
+            }
+        ],
+    )
+
+
+def save_corrections(rows: list[dict]) -> int:
+    """Add many labelled rows, skipping ones already saved."""
+    now = datetime.now().isoformat()
+    rows = [{**r, "timestamp": now} for r in rows]
+    return _append_new(CORRECTIONS_PATH, CORRECTIONS_COLUMNS, rows)
 
 
 # ============ Training data ============

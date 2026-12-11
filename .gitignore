@@ -2,3 +2,4 @@ node_modules/
 frontend/dist/
 frontend/.vite/
 .DS_Store
+backend/data/imports/
