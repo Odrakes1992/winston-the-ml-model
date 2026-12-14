@@ -3,7 +3,7 @@ PY := .venv/bin/python
 BT ?=   # optional business type, e.g. make train BT=uk_property
 BT_ARG := $(if $(strip $(BT)),--business-type $(strip $(BT)),)
 
-.PHONY: help install serve ui train report reload lint format
+.PHONY: help install serve ui train report import reload lint format
 
 help:   ## Show available commands
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-8s %s\n", $$1, $$2}'
@@ -24,6 +24,12 @@ train:  ## Evaluate + train + save models (BT=uk_property for one type)
 
 report: ## Evaluate only: CV report + label conflict warnings, saves nothing
 	$(PY) scripts/train.py --no-save $(BT_ARG)
+
+import: ## Import an MTD JSON dump: make import FILE=data/imports/x.json [TRUST=1] [DRY=1]
+	@test -n "$(FILE)" || { echo "Usage: make import FILE=data/imports/dump.json [TRUST=1] [DRY=1] [BT=...]"; exit 1; }
+	@test -f "$(FILE)" || { echo "Error: file not found: $(FILE)"; exit 1; }
+	@$(PY) scripts/import_records.py "$(FILE)" $(BT_ARG) $(if $(TRUST),--trust) $(if $(DRY),--dry-run) \
+		|| { echo "Import failed - nothing was written. See the error above."; exit 1; }
 
 reload: ## Tell a running API to load newly trained models
 	curl -s -X POST http://localhost:8000/reload; echo
